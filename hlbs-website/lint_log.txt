@@ -1,0 +1,42 @@
+﻿node.exe : 
+At line:1 char:1
++ & "C:\Program 
+Files\nodejs/node.exe" 
+"C:\Program 
+Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo        
+      : NotSpecified: (:  
+  String) [], RemoteExc   
+ eption
+    + FullyQualifiedError 
+   Id : NativeCommandErr  
+  or
+ 
+./src/app/blog/page.tsx
+10:5  Error: 'Tag' is 
+defined but never used.  @
+typescript-eslint/no-unuse
+d-vars
+
+./src/app/products/page.ts
+x
+175:39  Error: 'colors' 
+is assigned a value but 
+never used.  @typescript-e
+slint/no-unused-vars
+
+./src/app/projects/page.ts
+x
+12:5  Error: 
+'ExternalLink' is defined 
+but never used.  @typescri
+pt-eslint/no-unused-vars
+
+info  - Need to disable 
+some ESLint rules? Learn 
+more here: https://nextjs.
+org/docs/basic-features/es
+lint#disabling-rules
