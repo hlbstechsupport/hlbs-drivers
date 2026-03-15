@@ -1,0 +1,34 @@
+# ─── DRIVERS (already uploaded as GitHub Releases) ───
+hlbs-drivers/
+
+# ─── Temp files ───
+git-status.txt
+sample_response.json
+scrape_drivers.ps1
+tree_output.txt
+fix-pdf-mapping.ps1
+github-pdfs.txt
+pdf-mapping.json
+pdf-status.txt
+specs-list.txt
+update-data.ps1
+build-output.txt
+
+# ─── Scraper (dev tool, not needed for deployment) ───
+scraper/
+
+# ─── OS files ───
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── Editor / IDE ───
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ─── Node modules (handled by hlbs-website/.gitignore) ───
+hlbs-website/node_modules/
+hlbs-website/.next/
+hlbs-website/.vercel/

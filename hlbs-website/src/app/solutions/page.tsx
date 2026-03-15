@@ -256,9 +256,9 @@ export default function SolutionsPage() {
                                 Contact Our Solutions Team
                                 <ArrowRight size={18} className="ml-2 group-hover:translate-x-1 transition-transform" />
                             </a>
-                            <a href="tel:18002701244" className="inline-flex items-center px-8 py-4 border-2 border-white/30 text-white font-heading font-semibold rounded-xl hover:bg-white/10 hover:border-white/50 transition-all backdrop-blur-sm">
+                            <a href="tel:18008898244" className="inline-flex items-center px-8 py-4 border-2 border-white/30 text-white font-heading font-semibold rounded-xl hover:bg-white/10 hover:border-white/50 transition-all backdrop-blur-sm">
                                 <Phone size={16} className="mr-2" />
-                                1800 270 1244
+                                1800 889 8244
                             </a>
                         </div>
                     </motion.div>

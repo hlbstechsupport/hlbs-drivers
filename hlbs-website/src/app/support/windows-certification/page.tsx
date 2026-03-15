@@ -26,13 +26,6 @@ const certifications = [
     { product: "CMX2000T Server", icon: Server, windows: ["Windows Server 2025", "Windows Server 2022", "Windows Server 2019"], status: "Certified", certDate: "Feb 2025" },
 ];
 
-const certDocuments = [
-    { name: "HLBS Windows HCL Report – Workstations", size: "1.2 MB", format: "PDF" },
-    { name: "HLBS Windows HCL Report – Desktops & AIO", size: "980 KB", format: "PDF" },
-    { name: "HLBS Windows HCL Report – Mini PC & KIOSK", size: "850 KB", format: "PDF" },
-    { name: "HLBS Windows Server Certification – CMX2000T", size: "1.5 MB", format: "PDF" },
-    { name: "Microsoft Partner Certification Letter", size: "320 KB", format: "PDF" },
-];
 
 export default function WindowsCertificationPage() {
     return (
@@ -75,6 +68,32 @@ export default function WindowsCertificationPage() {
                     </nav>
                 </div>
             </div>
+
+            {/* Link to Google Drive */}
+            <section className="bg-offwhite pt-12">
+                <div className="container-max max-w-3xl text-center">
+                    <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+                        <div className="w-16 h-16 rounded-2xl bg-cyan/10 flex items-center justify-center mx-auto mb-6">
+                            <FileText size={28} className="text-cyan" />
+                        </div>
+                        <h2 className="heading-md text-navy mb-4">
+                            View Official <span className="gradient-text">Certificates</span>
+                        </h2>
+                        <p className="text-body max-w-lg mx-auto mb-8">
+                            Access all original Windows Hardware Compatibility List (HCL) and Server certification documents directly from our secure drive.
+                        </p>
+                        <a
+                            href="https://drive.google.com/drive/folders/1Cf4fnPDnPVl_2PJnxUms1GSSKoucLn2l?usp=sharing"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-primary group inline-flex items-center text-sm !px-8"
+                        >
+                            Open Google Drive
+                            <ArrowRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform" />
+                        </a>
+                    </motion.div>
+                </div>
+            </section>
 
             {/* Certification Matrix */}
             <section className="section-padding bg-offwhite">
@@ -160,42 +179,6 @@ export default function WindowsCertificationPage() {
                                     ))}
                                 </div>
                                 <p className="text-[11px] text-slate">Certified: {cert.certDate}</p>
-                            </motion.div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* Downloadable Documents */}
-            <section className="section-padding bg-white">
-                <div className="container-max max-w-3xl">
-                    <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-10">
-                        <p className="section-label justify-center">Documents</p>
-                        <h2 className="heading-lg text-navy mb-4">
-                            Certification <span className="gradient-text">Documents</span>
-                        </h2>
-                    </motion.div>
-
-                    <div className="space-y-3">
-                        {certDocuments.map((doc, i) => (
-                            <motion.div
-                                key={doc.name}
-                                initial={{ opacity: 0, y: 10 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: i * 0.05 }}
-                                className="flex items-center gap-4 p-4 bg-gray-50/80 rounded-xl border border-gray-100/50 hover:shadow-md hover:border-cyan/10 transition-all group"
-                            >
-                                <div className="w-11 h-11 rounded-xl bg-saffron/10 group-hover:bg-saffron/20 flex items-center justify-center flex-shrink-0 transition-colors">
-                                    <FileText size={20} className="text-saffron" />
-                                </div>
-                                <div className="flex-1 min-w-0">
-                                    <h3 className="text-sm font-heading font-bold text-navy truncate">{doc.name}</h3>
-                                    <p className="text-[11px] text-slate">{doc.format} • {doc.size}</p>
-                                </div>
-                                <button className="inline-flex items-center gap-1.5 px-4 py-2 bg-navy/5 hover:bg-cyan/10 text-navy hover:text-cyan rounded-lg text-xs font-semibold transition-all flex-shrink-0">
-                                    <Download size={14} /> Download
-                                </button>
                             </motion.div>
                         ))}
                     </div>

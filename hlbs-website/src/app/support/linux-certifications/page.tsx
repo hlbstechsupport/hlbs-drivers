@@ -14,6 +14,7 @@ import {
     Tablet,
     Server,
     Info,
+    FileText,
 } from "lucide-react";
 
 const linuxSupport = [
@@ -142,6 +143,32 @@ export default function LinuxCertificationsPage() {
                     </nav>
                 </div>
             </div>
+
+            {/* Link to Google Drive */}
+            <section className="bg-offwhite pt-12">
+                <div className="container-max max-w-3xl text-center">
+                    <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+                        <div className="w-16 h-16 rounded-2xl bg-cyan/10 flex items-center justify-center mx-auto mb-6">
+                            <FileText size={28} className="text-cyan" />
+                        </div>
+                        <h2 className="heading-md text-navy mb-4">
+                            View Official <span className="gradient-text">Certificates</span>
+                        </h2>
+                        <p className="text-body max-w-lg mx-auto mb-8">
+                            Access all original Linux compatibility and certification documents directly from our secure drive.
+                        </p>
+                        <a
+                            href="https://drive.google.com/drive/folders/1L6yNJ8J8VWpwf-RpeCy6zjO4oNQqKlmp?usp=sharing"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-primary group inline-flex items-center text-sm !px-8"
+                        >
+                            Open Google Drive
+                            <ArrowRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform" />
+                        </a>
+                    </motion.div>
+                </div>
+            </section>
 
             {/* Legend */}
             <section className="bg-offwhite pt-12 px-4 sm:px-6 lg:px-8">

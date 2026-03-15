@@ -21,7 +21,12 @@ import {
     CheckCircle,
     RotateCcw,
     AlertTriangle,
+    Download,
+    Search,
 } from "lucide-react";
+
+const DIAGNOSTIC_TOOL_DOWNLOAD_URL =
+    "https://drive.google.com/uc?export=download&id=1CdoDoDP8GRWqTIS-MuOGhPz3tuWDWDTe";
 
 const productCategories = [
     { id: "workstation", name: "Workstations", icon: Cpu, model: "CMW-1000T Series" },
@@ -59,7 +64,7 @@ const diagnosticResults: Record<string, Record<string, DiagResult>> = {
                 "Press and hold the power button for 10 seconds, release, then try powering on again.",
                 "Disconnect all external peripherals and try booting with only the power cable connected.",
             ],
-            recommendation: "If the issue persists after these steps, the power supply unit may need replacement. Contact HLBS Support at 1800 270 1244.",
+            recommendation: "If the issue persists after these steps, the power supply unit may need replacement. Contact HLBS Support at 1800 889 8244.",
         },
     },
     display: {
@@ -187,6 +192,54 @@ export default function OnlineDiagnosticToolPage() {
                     </nav>
                 </div>
             </div>
+
+            {/* Diagnostics & Tools - Quick Test Download */}
+            <section className="section-padding bg-white border-b border-gray-100">
+                <div className="container-max px-4 sm:px-6 lg:px-8">
+                    <div className="max-w-4xl mx-auto flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
+                        {/* Left: Illustration */}
+                        <motion.div
+                            initial={{ opacity: 0, x: -30 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            viewport={{ once: true }}
+                            className="flex-shrink-0"
+                        >
+                            <div className="w-48 h-48 lg:w-56 lg:h-56 rounded-3xl bg-gradient-to-br from-cyan/10 to-navy/5 flex items-center justify-center border border-cyan/10 relative overflow-hidden">
+                                <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_70%,rgba(0,188,212,0.08),transparent)]" />
+                                <div className="relative text-center">
+                                    <Stethoscope size={56} className="text-cyan mx-auto mb-3" />
+                                    <p className="text-xs font-heading font-bold text-navy/60">SysInspector</p>
+                                </div>
+                            </div>
+                        </motion.div>
+
+                        {/* Right: Content */}
+                        <motion.div
+                            initial={{ opacity: 0, x: 30 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            viewport={{ once: true }}
+                        >
+                            <p className="section-label">Diagnostics & Tools</p>
+                            <h2 className="heading-lg text-navy mb-4">
+                                Experiencing <span className="gradient-text">problems?</span>
+                            </h2>
+                            <p className="text-body mb-6 max-w-lg">
+                                SysInspector is an easy to use diagnostic tool that helps troubleshoot a wide range of system issues. Download and run it to get a detailed report of your system health.
+                            </p>
+                            <a
+                                href={DIAGNOSTIC_TOOL_DOWNLOAD_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="btn-primary group inline-flex items-center"
+                            >
+                                <Search size={18} className="mr-2" />
+                                Run Quick Test
+                                <Download size={16} className="ml-2 opacity-60" />
+                            </a>
+                        </motion.div>
+                    </div>
+                </div>
+            </section>
 
             {/* Diagnostic Tool */}
             <section className="section-padding bg-offwhite">

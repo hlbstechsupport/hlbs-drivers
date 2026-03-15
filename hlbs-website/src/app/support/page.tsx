@@ -33,7 +33,7 @@ const supportPages = [
 ];
 
 const faqs = [
-    { q: "How do I claim warranty?", a: "Contact our toll-free number 1800 270 1244 or email sales@hlbstech.com with your product serial number." },
+    { q: "How do I claim warranty?", a: "Contact our toll-free number 1800 889 8244 or email sales@hlbstech.com with your product serial number." },
     { q: "Where can I download drivers?", a: "Visit our Drivers page for the latest drivers and datasheets for all HLBS products." },
     { q: "Do you offer bulk/institutional pricing?", a: "Yes, we offer special pricing for government, education, and enterprise bulk orders. Contact our sales team." },
     { q: "What is the delivery timeline?", a: "Standard products ship within 7-10 business days. Custom configurations may take 2-3 weeks." },
@@ -81,7 +81,7 @@ export default function SupportPage() {
                 <div className="container-max">
                     <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                         {[
-                            { icon: Phone, label: "Toll Free", value: "1800 270 1244", href: "tel:18002701244", color: "text-cyan", bg: "bg-cyan/10" },
+                            { icon: Phone, label: "Toll Free", value: "1800 889 8244", href: "tel:18008898244", color: "text-cyan", bg: "bg-cyan/10" },
                             { icon: Mail, label: "Email Support", value: "sales@hlbstech.com", href: "mailto:sales@hlbstech.com", color: "text-saffron", bg: "bg-saffron/10" },
                             { icon: MessageCircle, label: "WhatsApp", value: "+91 98265 27444", href: "https://wa.me/919826527444", color: "text-green-500", bg: "bg-green-500/10" },
                             { icon: Clock, label: "Support Hours", value: "Mon-Sat: 9AM-6PM", href: null, color: "text-cyan", bg: "bg-cyan/10" },

@@ -1,559 +1,714 @@
 
-import os
-
-base_folder = "/mnt/kimi/output/HLBSTech_Website_Redesign_Assets"
-
-prompt_content = '''
 ╔══════════════════════════════════════════════════════════════════════════════╗
-║                    WEBSITE DEVELOPMENT PROMPT                                 ║
-║              HLBS Tech (P) Ltd. - Complete Website Redesign                  ║
-║                    Modern | Responsive | Professional                        ║
+║               HLBS TECH (P) LTD. — WEBSITE DOCUMENTATION                  ║
+║          Accurate Description of All Implemented Features & Pages          ║
+║                     Current State as of March 2026                         ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
 
-PROJECT OVERVIEW
+
+═══════════════════════════════════════════════════════════════════════════════
+SECTION 1: PROJECT OVERVIEW
 ═══════════════════════════════════════════════════════════════════════════════
 
 Company:        HLBS Tech (P) Ltd.
-Website:        https://hlbstech.com (to be redesigned)
+Website URL:    https://hlbstech.com
 Location:       Bhopal, Madhya Pradesh, India
 Established:    December 2004
 Industry:       IT Hardware Manufacturing
 Products:       Workstations, Desktops, AIO PCs, Mini PCs, KIOSK, Servers
 Brands:         HLBS, HINUM
+Tagline:        "Technologies for Tomorrow"
 
-MISSION: "Technologies for tomorrow" - Made in India IT hardware solutions
+TECH STACK (Implemented):
+───────────────────────────────────────────────────────────────────────────────
+Framework:      Next.js 14.2.35 (React 18, App Router)
+Styling:        Tailwind CSS 3.4.1
+Animation:      Framer Motion 12.34.3
+Icons:          Lucide React 0.575.0
+Carousel:       Swiper 12.1.2
+Language:       TypeScript 5
+Package Mgr:    npm
+Build:          next build / next dev
 
-REFERENCE WEBSITES (CRITICAL - Study these carefully):
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-1. RDP.in        → https://www.rdp.in        (Modern consumer IT hardware)
-2. Netwebindia.com → https://www.netwebindia.com (Enterprise HPC solutions)
-
-DESIGN STRATEGY: Combine RDP.in's consumer-friendly modern appeal with 
-Netwebindia.com's technical credibility and enterprise aesthetic.
+Project Structure:
+  hlbs-website/
+  ├── src/
+  │   ├── app/            ← All page routes (App Router)
+  │   ├── components/     ← 11 shared React components
+  │   └── lib/            ← data.ts (all product/team/cert data)
+  ├── public/
+  │   ├── images/         ← Product, certification, award images
+  │   └── pdfs/           ← Certification & datasheet PDFs
+  ├── tailwind.config.ts  ← Custom design system
+  ├── globals.css         ← Custom utility classes & base styles
+  └── next.config.mjs     ← Next.js configuration
 
 
 ═══════════════════════════════════════════════════════════════════════════════
-SECTION 1: DESIGN SPECIFICATIONS
+SECTION 2: DESIGN SYSTEM
 ═══════════════════════════════════════════════════════════════════════════════
 
-COLOR PALETTE (Modern Tech - Navy/Cyan/Orange)
+COLOR PALETTE:
 ───────────────────────────────────────────────────────────────────────────────
-Primary:        #0A192F (Deep Tech Navy)      - Headers, primary buttons
-Secondary:      #64FFDA (Electric Cyan)       - Accents, hover states, links
-Accent:         #FF6B35 (Saffron Orange)      - Make in India, CTAs, highlights
-Neutral:        #8892B0 (Slate Gray)          - Body text, secondary content
-Background:     #F8F9FA (Off-White)           - Page background
-Dark:           #112240 (Dark Navy)           - Footer, dark sections
-White:          #FFFFFF                       - Cards, content areas
+Navy:           #0A192F (primary dark)     | navy-light: #112240 | navy-dark: #020C1B
+Cyan:           #64FFDA (accent/highlight) | cyan-dark: #00C9A7  | cyan-light: #A8FFF0
+Saffron:        #FF6B35 (CTA/Make in India)| saffron-light: #FF8C42 | saffron-dark: #E85D2C
+Slate:          #8892B0 (body text)        | slate-light: #A8B2D1 | slate-lighter: #CCD6F6
+Off-white:      #F8F9FA (page background)
+Prose:          #1A1A1A / #333333 / #555555 (readable body text, WCAG AA)
 
-Gradients:
-• Hero: linear-gradient(135deg, #0A192F 0%, #112240 100%)
-• Accent: linear-gradient(135deg, #64FFDA 0%, #00C9A7 100%)
-• CTA: linear-gradient(135deg, #FF6B35 0%, #FF8C42 100%)
+GRADIENTS:
+  hero-gradient:   linear-gradient(135deg, #0A192F → #112240 → #0A192F)
+  accent-gradient: linear-gradient(135deg, #64FFDA → #00C9A7)
+  cta-gradient:    linear-gradient(135deg, #FF6B35 → #FF8C42)
+  card-gradient:   linear-gradient(135deg, rgba(17,34,64,0.8) → rgba(10,25,47,0.9))
 
-TYPOGRAPHY
+TYPOGRAPHY:
 ───────────────────────────────────────────────────────────────────────────────
-Headings:       Inter or Poppins (600-700 weight) - Clean, modern, professional
-Body:           Inter or Open Sans (400-500 weight) - Highly readable
-Technical:      JetBrains Mono or Roboto Mono - For specifications
-Hero Text:      56px-72px (desktop), 32px-40px (mobile)
-H1:             48px (desktop), 28px (mobile)
-H2:             36px (desktop), 24px (mobile)
-Body:           16px-18px, line-height 1.6
+Fonts loaded via Google Fonts (globals.css @import):
+  Headings:  Inter, Poppins (font-heading)
+  Body:      Inter, Open Sans (font-body)
+  Technical: JetBrains Mono, Roboto Mono (font-mono)
 
-LAYOUT PRINCIPLES (From Reference Sites)
+Heading Classes:
+  .heading-xl  → text-4xl sm:text-5xl lg:text-7xl
+  .heading-lg  → text-3xl sm:text-4xl lg:text-5xl
+  .heading-md  → text-2xl sm:text-3xl
+  .heading-sm  → text-xl sm:text-2xl
+
+CUSTOM CSS CLASSES (globals.css):
 ───────────────────────────────────────────────────────────────────────────────
-FROM RDP.in:
-✓ Full-width hero section with gradient background
-✓ Animated statistics counters (20+ Years, 5000+ Clients, etc.)
-✓ Floating card layouts with soft shadows
-✓ Partnership badges prominently displayed
-✓ Clean product categorization with icons
-✓ Trust indicators above the fold
-✓ Make in India badge integration
-✓ Mobile-responsive hamburger menu
+Layout:      .section-padding, .container-max (max-w-7xl)
+Buttons:     .btn-primary (saffron gradient), .btn-secondary (cyan outline),
+             .btn-outline-white, .btn-glow
+Cards:       .card-hover, .glass-card, .glass-card-strong, .card-3d,
+             .card-gradient-border
+Typography:  .gradient-text, .gradient-text-saffron, .text-body, .section-label
+Backgrounds: .circuit-bg, .particles-bg, .mesh-bg
+Utilities:   .gradient-line, .gradient-line-wide, .stat-number,
+             .smooth-transition, .hover-lift, .shimmer, .text-shadow,
+             .text-shadow-lg, .scroll-progress
+Scrollbar:   Custom webkit scrollbar (navy track, cyan thumb)
+Swiper:      Custom pagination bullets (white/cyan), custom nav arrows
 
-FROM Netwebindia.com:
-✓ Isometric 3D illustrations for technical products
-✓ Structured solution-based navigation
-✓ Technical specification tables
-✓ Asymmetric grid layouts
-✓ Professional enterprise aesthetic
-✓ Industry-specific landing pages
-✓ Subtle parallax scrolling effects
-✓ Dark mode toggle capability
-
-SPACING SYSTEM
+ANIMATIONS (tailwind.config.ts):
 ───────────────────────────────────────────────────────────────────────────────
-Section padding:    80px-120px vertical (desktop), 60px (mobile)
-Container max-width: 1280px (content), 1440px (full-width)
-Grid gap:           24px-32px
-Card padding:       24px-32px
-Border radius:      8px (buttons), 16px (cards), 24px (sections)
+  float, float-slow, float-delayed, fade-in-up, fade-in,
+  slide-in-right, slide-in-left, pulse-glow, marquee, marquee-reverse,
+  count-up, shimmer, scale-in, spin-slow, gradient-shift, border-glow
 
-ANIMATIONS & INTERACTIONS
-───────────────────────────────────────────────────────────────────────────────
-✓ Smooth scroll behavior
-✓ Fade-in on scroll (Intersection Observer)
-✓ Counter animation for statistics (count up from 0)
-✓ Hover effects: scale(1.02), shadow increase, color transitions
-✓ Sticky navigation on scroll
-✓ Mobile menu slide-in from right
-✓ Loading skeleton states
-✓ Micro-interactions on buttons
+BOX SHADOWS:
+  glow, glow-lg, glow-saffron, card-hover, premium
 
 
 ═══════════════════════════════════════════════════════════════════════════════
-SECTION 2: WEBSITE ARCHITECTURE (24 Pages)
+SECTION 3: ALL IMPLEMENTED PAGES & ROUTES
 ═══════════════════════════════════════════════════════════════════════════════
 
-MAIN NAVIGATION STRUCTURE
-───────────────────────────────────────────────────────────────────────────────
-1. Home
-2. About Us (dropdown: Profile, Team, Brand, Certifications)
-3. Products & Solutions (dropdown: Products, Solutions, Projects)
-4. Media (dropdown: News, Downloads)
-5. Support (dropdown: Warranty, Drivers, Contact Support)
-6. Contact Us [CTA Button]
+The website has 22 page routes, all using the Next.js App Router:
 
-PAGE LIST WITH PRIORITIES
-───────────────────────────────────────────────────────────────────────────────
-
-TIER 1 - CRITICAL (Must be perfect):
-├── Home (/) - Hero, stats, products, trust badges
-├── Products (/products/) - Workstations, Desktops
-├── Products 2 (/products-2/) - Mini-PC, KIOSK
-├── About Us (/about-us/) - Company story, mission
-└── Contact (/contact/) - Form, map, details
-
-TIER 2 - IMPORTANT:
-├── Solutions (/solutions/) - Vertical solutions
-├── Product Detail - Workstation CMW-1000T (8 variants)
-├── Product Detail - AIO N24 (2 variants)
-├── Certifications (/certifications/)
-├── Downloads (/downloads/)
-└── Projects (/projects/)
-
-TIER 3 - SUPPORT:
-├── Drivers, Warranty, Complaint Register
-├── News, Blog
-└── Privacy Policy, Terms
+ROUTE                                  FILE
+/                                      src/app/page.tsx
+/about                                 src/app/about/page.tsx
+/products                              src/app/products/page.tsx
+/product/[slug]                        src/app/product/[slug]/page.tsx
+/solutions                             src/app/solutions/page.tsx
+/projects                              src/app/projects/page.tsx
+/blog                                  src/app/blog/page.tsx
+/downloads                             src/app/downloads/page.tsx
+/certifications                        src/app/certifications/page.tsx
+/isv-certifications                    src/app/isv-certifications/page.tsx
+/contact                               src/app/contact/page.tsx
+/support                               src/app/support/page.tsx
+/support/complaint-register            src/app/support/complaint-register/page.tsx
+/support/services-warranty             src/app/support/services-warranty/page.tsx
+/support/online-diagnostic-tool        src/app/support/online-diagnostic-tool/page.tsx
+/support/drivers                       src/app/support/drivers/page.tsx
+/support/windows-certification         src/app/support/windows-certification/page.tsx
+/support/linux-certifications          src/app/support/linux-certifications/page.tsx
+/support/recovery-image                src/app/support/recovery-image/page.tsx
+/privacy                               src/app/privacy/page.tsx
+/terms                                 src/app/terms/page.tsx
+(layout)                               src/app/layout.tsx
 
 
 ═══════════════════════════════════════════════════════════════════════════════
-SECTION 3: PAGE-BY-PAGE SPECIFICATIONS
+SECTION 4: PAGE-BY-PAGE DETAILED DESCRIPTIONS
 ═══════════════════════════════════════════════════════════════════════════════
 
 HOME PAGE (/)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-1. HERO SECTION (Full viewport height)
-   Layout: Full-width gradient background (#0A192F to #112240)
-   Content:
-   - Headline: "Technologies for Tomorrow"
-   - Subheadline: "Made in India IT Hardware Solutions Since 2004"
-   - Description: "HLBS Tech manufactures world-class Workstations, Desktops, 
-     All-in-One PCs, and specialized computing solutions for government, 
-     education, and enterprise."
-   - CTAs: "Explore Products" (primary), "Contact Sales" (secondary)
-   - Right side: Isometric 3D illustration of workstation/server (like Netweb)
-   
-   Animations:
-   - Text fade-in from bottom (staggered)
-   - Floating animation on illustration
-   - Particle effect or circuit pattern background (subtle)
-
-2. TRUST BAR (Below hero)
-   Layout: Horizontal scrolling marquee or static grid
-   Content: Partner logos (Intel, AMD, Microsoft, NVIDIA, Make in India)
-   Style: Grayscale to color on hover, opacity 0.7 default
-
-3. STATS COUNTER SECTION (Like RDP.in)
-   Layout: 4-column grid
-   Stats:
-   - "20+" Years of Excellence
-   - "5000+" Clients Nationwide  
-   - "50+" Product Models
-   - "100%" Make in India
-   Animation: Count up from 0 when scrolled into view
-   Style: Large numbers (#64FFDA), small labels (#8892B0)
-
-4. PRODUCT CATEGORIES (Grid)
-   Layout: 3x2 grid (desktop), 2x3 (tablet), 1x6 (mobile)
-   Categories:
-   ┌─────────────────┬─────────────────┬─────────────────┐
-   │  Workstations   │    Desktops     │   All-in-One    │
-   │   [Icon/Image]  │   [Icon/Image]  │   [Icon/Image]  │
-   │  High-Perf...   │  Business...    │  Space-Saving   │
-   └─────────────────┴─────────────────┴─────────────────┘
-   ┌─────────────────┬─────────────────┬─────────────────┐
-   │    Mini PCs     │     KIOSK       │    Servers      │
-   │   [Icon/Image]  │   [Icon/Image]  │   [Icon/Image]  │
-   │   Compact...    │  Self-Service   │  Enterprise...  │
-   └─────────────────┴─────────────────┴─────────────────┘
-   
-   Style: Card with hover lift (transform: translateY(-8px)), shadow increase
-   Icons: Isometric style illustrations (create or source similar to Netweb)
-
-5. FEATURED PRODUCTS CAROUSEL
-   Layout: Horizontal scroll or swiper carousel
-   Products: Show 4-6 flagship products (Workstation CMW-1000T variants)
-   Card: Image, Title, Key specs (Processor, RAM), "View Details" button
-   Navigation: Arrow buttons + swipe on mobile
-
-6. WHY HLBS SECTION
-   Layout: 2-column (text left, image right)
-   Headline: "Why Choose HLBS?"
-   Features (with icons):
-   ✓ Make in India Certified Manufacturing
-   ✓ 20+ Years of Hardware Excellence
-   ✓ ISO Certified Quality Standards
-   ✓ Pan India Support Network
-   ✓ Custom Hardware Solutions
-   ✓ 3-Year Warranty on All Products
-   
-   Image: Factory photo or manufacturing process
-
-7. INDUSTRIES SERVED (Like Netweb solutions)
-   Layout: Horizontal tabs or vertical accordion
-   Industries:
-   - Education (Smart Classrooms, Computer Labs)
-   - Government (E-Governance, PSUs)
-   - Healthcare (Hospital Systems, Diagnostics)
-   - Banking (Branch Automation, KIOSK)
-   - Defense (Secure Computing)
-   
-   Each tab shows: Description, relevant product image, case study link
-
-8. TESTIMONIALS
-   Layout: 3-column grid or carousel
-   Content: Client quotes, company names, star ratings
-   Style: Card with quote icon, subtle border
-
-9. NEWS/BLOG SECTION
-   Layout: 3 latest posts grid
-   Each: Thumbnail, title, excerpt, "Read More" link
-
-10. FOOTER
-    Layout: 4-column (Products, Solutions, Support, Contact)
-    Bottom: Copyright, social links, back-to-top button
-    Style: Dark background (#0A192F), light text
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+File: src/app/page.tsx (Server Component — no "use client")
+Components loaded in order:
+  1. Navbar        — Sticky navigation with mega-menu dropdowns
+  2. Hero          — Full-viewport hero with animated text, CTAs, floating elements
+  3. TrustBar      — Partner logo marquee (Intel, AMD, Microsoft, NVIDIA, Make in India)
+  4. StatsCounter  — 4-column animated counters (20+ Years, 5000+ Clients, 50+ Models, 100% Make in India)
+  5. ProductCategories — 6 product category cards linking to /products (with icons & descriptions)
+  6. WhyHLBS       — "Why Choose HLBS?" section with feature cards, quality policy image, benefits
+  7. Awards        — Awards & recognitions, dual-row marquee scrolling
+  8. Industries    — Interactive industry selector (Education, Government, Healthcare, Banking, Defense)
+  9. Testimonials  — Client testimonial Swiper carousel with star ratings
+  10. CTASection   — Call-to-action banner with "Get a Quote" and "Browse Products"
+  11. Footer       — Full footer with sitemap, contact info, social links
 
 
-PRODUCTS PAGE (/products/)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Layout: Filter sidebar (left) + Product grid (right)
-
-FILTERS:
-- Category (Workstations, Desktops, AIO, Mini-PC, KIOSK, Servers)
-- Processor (Intel Core i3/i5/i7/i9, Intel Xeon, AMD)
-- Use Case (Business, Gaming, Design, Server)
-
-PRODUCT GRID:
-- 3 columns desktop, 2 tablet, 1 mobile
-- Card: Product image, Model name, Starting price, Key specs (3-4 bullets)
-- Hover: Quick view button, compare checkbox
-- Badge: "New", "Best Seller", "Make in India"
-
-PRODUCT DETAIL PAGE (Example: /product/workstation-cmw1000t/)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Layout:
-┌─────────────────────────────────────────────────────────────┐
-│  Breadcrumb: Home > Products > Workstations > CMW-1000T     │
-├──────────────────────┬──────────────────────────────────────┤
-│                      │                                      │
-│   Product Image      │   Product Title                      │
-│   (Large, zoomable)  │   ★★★★★ (4.8/5)                      │
-│                      │                                      │
-│   [Thumbnail         │   Price: Starting at ₹X,XXX          │
-│    Gallery]          │   [Request Quote] [Download PDF]     │
-│                      │                                      │
-│                      │   Short Description                  │
-│                      │                                      │
-│                      │   Configuration Selector:            │
-│                      │   ○ Intel Core i7  ○ Intel Core i9   │
-│                      │   ○ Intel Xeon                        │
-│                      │                                      │
-└──────────────────────┴──────────────────────────────────────┘
-
-Tabs Section:
-- Specifications (Full technical specs table)
-- Features (Key selling points with icons)
-- Downloads (Datasheet PDF, Drivers)
-- Related Products
-
-Specs Table Style (Like Netweb):
-| Component        | Specification                          |
-|------------------|----------------------------------------|
-| Processor        | Intel Core Ultra 9 285K, 24 Cores      |
-| Memory           | Up to 128GB DDR5 5600MHz               |
-| Graphics         | NVIDIA RTX 2000 Ada 16GB               |
-| Storage          | 1TB NVMe SSD                           |
-| OS               | Windows 11 Professional                |
-
-
-ABOUT US PAGE (/about-us/)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
+ABOUT US PAGE (/about)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+File: src/app/about/page.tsx ("use client", Framer Motion)
 Sections:
-1. Hero: "Two Decades of Innovation" with factory image
-2. Company Story: Timeline from 2004 to present
-3. Mission/Vision: Cards with icons
-4. Manufacturing: Facility images, process steps
-5. R&D Capabilities: Lab photos, innovation highlights
-6. Leadership Team: Photos, names, titles
-7. Certifications: Grid of ISO badges (click to view)
-8. Awards/Recognition: Trophy icons, achievements
+  1. Hero — "Two Decades of Innovation" with gradient background, particles, wave divider
+  2. Company Story — 2-column layout: text (Our Story) + 4 stat cards (Established, HQ, Clients, Certs)
+  3. Mission & Vision — Side-by-side cards with Target/Lightbulb icons
+  4. Timeline — 11 milestone events from 2004–2025, alternating left/right layout with dot connectors
+  5. Manufacturing & R&D — Dark gradient section, 2-column: Manufacturing facility + R&D cell descriptions
+  6. Our Brand (Hinum) — Description of HINUM brand, 10 features checklist, PowerGreen Technology, Backup Plan
+  7. Board of Directors — 4 members with initials avatars, names, roles, full bios (Mr. Mitesh K. Lokwani, etc.)
+  8. Key Contacts — Sales Manager (Nitin Sahu) + General Manager (Rashmi Dhote), phone/email cards
+  9. Certifications — Quality (7), Product (6), Registrations (3) — 3-column grid with details
+
+Data imported: certifications, team, boardOfDirectors from src/lib/data.ts
 
 
-CONTACT PAGE (/contact/)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PRODUCTS PAGE (/products)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+File: src/app/products/page.tsx ("use client")
+Features:
+  - Hero section with gradient background
+  - Category filter tabs: All, Workstations, Desktops, All-in-One PCs, Mini PCs, KIOSK, Servers
+  - Search bar to filter products by name
+  - Product card grid (3-col desktop, 2-col tablet, 1-col mobile)
+  - Each card shows: product image (via next/image), name, tagline, description, features list,
+    variant count, category badge, "View Details" + "Download Spec" links
+  - Links to /product/[slug] for detail pages
+  - AnimatePresence for smooth filter transitions
 
-Layout: 2-column
-Left Column:
-- Contact form (Name, Email, Phone, Company, Message, Product Interest)
-- Map integration (Google Maps iframe)
+Products available (from data.ts):
+  1. HLBS CMW-1000T (Workstations) — 30 variants, image: workstation-cmw1000t.png
+  2. HLBS CM44 (Desktops) — 1 variant
+  3. HLBS N24 (All-in-One PCs) — 2 variants (i5/i7)
+  4. Daksh Mini-PC (Mini PCs) — 1 variant
+  5. INFOK Information Kiosk (KIOSK) — 1 variant
+  6. HLBS CMX2000T (Servers) — 1 variant
 
-Right Column:
-- Office Address (MP Nagar, Bhopal)
-- Factory Address (Govindpura, Bhopal)
-- Phone numbers (Landline + Mobile)
-- Email addresses
-- Business hours
-- Social media links
 
-Style: Clean form with floating labels, validation, success message
+PRODUCT DETAIL PAGE (/product/[slug])
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+File: src/app/product/[slug]/page.tsx ("use client")
+Features:
+  - Dynamic route using useParams() to find product by slug
+  - Breadcrumb navigation: Home > Products > [Category] > [Product Name]
+  - Product hero: image (next/image) or gradient placeholder, name, tagline, description
+  - Star rating display (4.8/5)
+  - Variant selector: dropdown/buttons to switch between product configurations
+  - Tab system: Specifications | Features | Downloads
+    - Specs tab: full technical spec table (processor, chipset, graphics, memory, storage, etc.)
+    - Features tab: bullet list of product features
+    - Downloads tab: "Download Datasheet" button linking to variant's pdfUrl
+  - CTA section: "Request a Quote" link
+  - 404-style display when slug not found
+
+Workstation slugs with 30 variants (CMW-1000T configurations):
+  Variants include Intel Core i7-14700, Core i9-14900K, Core Ultra 9 285K,
+  Xeon W3-2435, Xeon W5-3435X, Xeon W5-2465X, Xeon W7, Xeon W9,
+  and more with various GPU/RAM/storage combos.
+  Each variant has a pdfUrl pointing to: https://hlbstech.com/wp-content/uploads/...
+
+
+SOLUTIONS PAGE (/solutions)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+File: src/app/solutions/page.tsx ("use client")
+Features:
+  - Hero section
+  - 5 industry verticals with interactive tab selector:
+    1. Education — Smart Classrooms & Computer Labs
+    2. Government & PSUs — E-Governance & Digital India
+    3. Healthcare — Hospital Information Systems
+    4. Banking & Finance — Branch Automation Solutions
+    5. Defense — Secure Computing Solutions
+  - Each tab displays: headline, description, solution list, recommended products
+  - Icon mapping for each industry (GraduationCap, Building2, HeartPulse, Landmark, Shield)
+  - Color-coded tabs with gradients
+
+Data imported: solutions from src/lib/data.ts
+
+
+PROJECTS PAGE (/projects)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+File: src/app/projects/page.tsx ("use client")
+Features:
+  - Hero section
+  - 6 featured project cards in 3-column grid:
+    1. Smart Classroom Implementation (Education, MP)
+    2. E-Governance Infrastructure (Government, Bhopal)
+    3. Branch Automation Systems (Banking, Pan India)
+    4. Secure Defense Computing (Defense)
+    5. Hospital Management Terminals (Healthcare, Indore)
+    6. Public Information KIOSK Network (Government, Multiple Cities)
+  - Each card: icon, category badge, client, location, year, description, "Read More" button
+  - CTA section: "Building the Infrastructure for Digital India"
+
+
+BLOG / MEDIA PAGE (/blog)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+File: src/app/blog/page.tsx ("use client")
+Features:
+  - Hero: "Insights & Updates"
+  - 6 static blog post cards in 3-column grid
+  - Each card: image placeholder, category badge (color-coded), date, author, title, excerpt
+  - Category colors: Industry(cyan), Product Launch(saffron), Education(blue), News(emerald), Tech Guide(purple)
+  - "Load More Posts" button (static, non-functional)
+  - Posts are hardcoded; no CMS integration
+
+
+DOWNLOADS PAGE (/downloads)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+File: src/app/downloads/page.tsx ("use client")
+Features:
+  - Hero: "Downloads & Datasheets"
+  - Search bar for filtering by name
+  - Category filter tabs: All, Workstation, Server, Desktop, AIO
+  - List of 10 downloadable PDF datasheets (from data.ts downloads array)
+  - Each item: file icon, name, category, "Download" button
+  - Animated transitions with AnimatePresence
+  - Empty state with "Clear Filters" button
+
+Data imported: downloads from src/lib/data.ts
+
+
+CERTIFICATIONS PAGE (/certifications)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+File: src/app/certifications/page.tsx ("use client")
+Features:
+  - Hero: "Certifications & Compliance"
+  - Summary strip: counts of Quality Certs, Product Certs, Registrations
+  - 3 sections with card grids:
+    1. Quality Management (7): ISO 9001, ISO 14001, ISO 27001, ISO 20000:1, ISO 50001, ISO 45001, SA 8000
+    2. Product Certifications (6): CE, FCC, RoHS, BIS, EPR, BEE Energy Star
+    3. Government Registrations (3): Make in India, MSME, GST
+  - Cert images displayed via next/image when available
+  - PDF download links for certifications that have them
+  - CTA: "Need Certification Documents?" → links to /contact
+
+Data imported: certifications from src/lib/data.ts
+
+
+ISV CERTIFICATIONS PAGE (/isv-certifications)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+File: src/app/isv-certifications/page.tsx ("use client")
+Features:
+  - Hero: "ISV Certifications"
+  - "What is an ISV?" explanation section with Monitor/ShieldCheck icons
+  - "What are ISV Certifications?" — 4 reasons ISVs test hardware + 3 certification differences
+  - HLBS Professional Workstations section:
+    - Link to NVIDIA RTX & Quadro certified drivers (external: nvidia.com)
+    - Link to HLBS CMW-1000T product page
+  - No dynamic data; all content is hardcoded
+
+
+CONTACT PAGE (/contact)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+File: src/app/contact/page.tsx ("use client")
+Features:
+  - Hero: "Get in Touch"
+  - Contact form: Name, Email, Phone, Company, Product Interest (dropdown), Message
+  - Form submission shows success state (client-side only, no actual backend)
+  - Contact info cards:
+    - Corporate Office: 243-B, Zone I, MP Nagar, Bhopal – 462011
+    - Manufacturing: 24/2D, J.K. Road, Govindpura, Bhopal
+    - Phone: 0755-4082900, 0755-4074072
+    - Mobile: +91 98265 27444, +91 8889955229
+    - Toll Free: 1800 889 8244
+    - Email: sales@hlbstech.com
+    - Business Hours: Mon-Sat 9:30 AM - 6:30 PM
+    - WhatsApp: +91 98265 27444
+  - Embedded Google Map iframe (Bhopal location)
+
+
+SUPPORT PAGE (/support)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+File: src/app/support/page.tsx ("use client")
+Features:
+  - Hero: "Support & Services"
+  - 7 support page cards linking to sub-pages:
+    1. Complaint Register → /support/complaint-register
+    2. Services & Warranty → /support/services-warranty
+    3. Online Diagnostic Tool → /support/online-diagnostic-tool
+    4. Drivers → /support/drivers
+    5. Windows Certification → /support/windows-certification
+    6. Linux Certifications → /support/linux-certifications
+    7. Recovery Image → /support/recovery-image
+  - Quick contact section: Phone, Email, WhatsApp, Business Hours
+  - FAQ accordion (5 questions):
+    1. "How do I claim warranty?" → Toll-free 1800 889 8244
+    2. "Where can I download drivers?"
+    3. "Do you offer bulk/institutional pricing?"
+    4. "What is the delivery timeline?"
+    5. "Do you ship across India?"
+
+
+COMPLAINT REGISTER (/support/complaint-register)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+File: src/app/support/complaint-register/page.tsx ("use client")
+Features:
+  - Hero + Breadcrumb navigation
+  - Embedded Google Form via iframe:
+    URL: https://docs.google.com/forms/d/e/1FAIpQLSdSEHYkawqXBYsfTMlCYqfg7M9fVwTxbYkDQ8zhGtbMMzCTbw/viewform?embedded=true
+  - Auto-generates reference ID on form submission (format: HLBS-YYYYMMDD-XXXXX)
+  - Copy-to-clipboard for reference ID
+  - Success state with reference ID display
+  - 4-second delay before treating iframe loads as submissions (avoids false triggers)
+
+
+SERVICES & WARRANTY (/support/services-warranty)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+File: src/app/support/services-warranty/page.tsx ("use client")
+Features:
+  - Hero + Breadcrumb
+  - 6 warranty feature cards:
+    3-Year Standard Warranty, On-Site Service, Extended Warranty,
+    Genuine Parts, 24/7 Phone Support, Pan-India Coverage
+  - What's Covered (6 items) vs. What's Not Covered (6 items) — side-by-side
+  - Service request process: 4 steps (Register → Assignment → Resolution → Feedback)
+  - Service request Google Form embedded via iframe
+    URL: https://docs.google.com/forms/d/e/1FAIpQLSdSEHYkawqXBYsfTMlCYqfg7M9fVwTxbYkDQ8zhGtbMMzCTbw/viewform?embedded=true
+  - Uses useSearchParams() via Suspense wrapper
+
+
+ONLINE DIAGNOSTIC TOOL (/support/online-diagnostic-tool)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+File: src/app/support/online-diagnostic-tool/page.tsx ("use client")
+Features:
+  - Hero + Breadcrumb
+  - Download link for HLBS Diagnostic Tool from Google Drive:
+    URL: https://drive.google.com/uc?export=download&id=1CdoDoDP8GRWqTIS-MuOGhPz3tuWDWDTe
+  - Interactive 3-step troubleshooting wizard:
+    Step 1: Select product (Workstations, Desktops, AIO, Mini PCs, KIOSK, Servers)
+    Step 2: Select issue type (Power, Display, Network, Audio, Performance, Storage)
+    Step 3: View troubleshooting steps and resolution suggestions
+  - Per-issue troubleshooting steps vary by product category
+  - "Contact Support" link if issue unresolved
+
+
+DRIVER DOWNLOADS (/support/drivers)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+File: src/app/support/drivers/page.tsx ("use client")
+Features:
+  - Hero + Breadcrumb
+  - Fetches driver files dynamically from GitHub Releases API:
+    Endpoint: https://api.github.com/repos/hlbstechsupport/hlbs-drivers/releases/latest
+  - File-explorer-style tree UI with expand/collapse:
+    Root level → Board/Model → Category (Chipset, LAN, Sound, VGA, etc.) → Files
+  - Static FILE_MAP (65+ entries) maps file names to boards and categories:
+    Boards: H310CH5-M2, H410H6-M2, HLBS H510, HLBS-Q670, Q370H5-M6, Q470H6-M6,
+    Motherboard > B550, Motherboard > HLBS Q570, Motherboard > Pro WS W680-ACE,
+    Motherboard > Pro WS W790-ACE
+  - Search bar filters files across all boards
+  - Auto-expands all matching nodes when searching
+  - Each file shows: name, size (formatted), direct download link
+  - Loading state with spinner, error state with alert
+  - Total file count display
+
+
+WINDOWS CERTIFICATION (/support/windows-certification)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+File: src/app/support/windows-certification/page.tsx ("use client")
+Features:
+  - Hero + Breadcrumb
+  - Link to Google Drive folder for official Windows certification documents:
+    URL: https://drive.google.com/drive/folders/1Cf4fnPDnPVl_2PJnxUms1GSSKoucLn2l?usp=sharing
+  - Certification matrix table (desktop: HTML table, mobile: card layout):
+    8 products × Windows versions × Status × Certified Date
+    Products: CMW-1000T, CMW-1000T (Xeon W9), CM44, N24 (i5), N24 (i7),
+    Daksh Mini PC, INFOK KIOSK, CMX2000T Server
+  - All products shown as "Certified" with green badges
+
+
+LINUX CERTIFICATIONS (/support/linux-certifications)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+File: src/app/support/linux-certifications/page.tsx ("use client")
+Features:
+  - Hero + Breadcrumb
+  - Link to Google Drive folder for Linux certification documents:
+    URL: https://drive.google.com/drive/folders/1L6yNJ8J8VWpwf-RpeCy6zjO4oNQqKlmp?usp=sharing
+  - Legend: Full Support (green) vs. Partial Support (yellow)
+  - Distribution Support Matrix — 6 products:
+    CMW-1000T Workstation, CM44 Desktop, N24 AIO, Daksh Mini PC, INFOK KIOSK, CMX2000T Server
+  - Each product lists supported Linux distros with status badges
+  - Configuration notes (6 items): Kernel Version, Secure Boot, UEFI, GPU Drivers, NVMe, Network
+
+
+RECOVERY IMAGE (/support/recovery-image)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+File: src/app/support/recovery-image/page.tsx ("use client")
+Features:
+  - Hero + Breadcrumb
+  - Link to Google Drive folder for factory recovery images:
+    URL: https://drive.google.com/drive/folders/17VdqRV85Z25aba_3YzhiP9ukrosjHP5E
+  - 4-step recovery guide: Download Image → Create Bootable USB → Boot from USB → Follow Wizard
+  - Important Warning: data erasure notice
+
+
+PRIVACY POLICY (/privacy)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+File: src/app/privacy/page.tsx (Server Component)
+  - Hero with "Privacy Policy" title, last updated February 2025
+  - Static content sections covering data collection, usage, storage, security, etc.
+
+
+TERMS & CONDITIONS (/terms)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+File: src/app/terms/page.tsx (Server Component)
+  - Hero with "Terms & Conditions" title, effective February 2025
+  - Static content sections covering usage terms, disclaimers, liability, etc.
 
 
 ═══════════════════════════════════════════════════════════════════════════════
-SECTION 4: TECHNICAL REQUIREMENTS
+SECTION 5: SHARED COMPONENTS (src/components/)
 ═══════════════════════════════════════════════════════════════════════════════
 
-TECH STACK (Recommended)
-───────────────────────────────────────────────────────────────────────────────
-Frontend Framework:     Next.js 14 (React 18+)
-Styling:                Tailwind CSS 3.4+
-UI Components:          Shadcn/ui or Headless UI
-Animation:              Framer Motion
-Icons:                  Lucide React
-Forms:                  React Hook Form + Zod validation
-Maps:                   Google Maps React or Leaflet
+All components are client-side ("use client") with Framer Motion animations:
 
-Backend (if needed):    Next.js API Routes or Node.js/Express
-Database (if needed):   PostgreSQL or MongoDB
-CMS (optional):         Strapi or Sanity.io
+1. Navbar.tsx (19,520 bytes)
+   - Sticky header with scroll-based background opacity
+   - HLBS logo and brand name
+   - Mega-menu dropdowns for: About Us, Products & Solutions, Media, Support
+   - Mobile hamburger menu with slide-in overlay
+   - Direct links to all major pages
+   - Contact CTA button
+   - WhatsApp floating action button
 
-PERFORMANCE TARGETS
-───────────────────────────────────────────────────────────────────────────────
-✓ Lighthouse Score: 95+ (Performance, Accessibility, SEO, Best Practices)
-✓ Page Load Time: < 2 seconds (First Contentful Paint)
-✓ Time to Interactive: < 3.5 seconds
-✓ Core Web Vitals: All Green (LCP < 2.5s, FID < 100ms, CLS < 0.1)
-✓ Mobile-First: Responsive from 320px to 4K displays
+2. Footer.tsx (12,797 bytes)
+   - 4-column layout: Products, Company, Support, Contact Us
+   - Complete sitemap links
+   - Contact details: phone, email, address
+   - Social media links
+   - "Back to Top" scroll button
+   - Copyright notice
+   - Quality Policy image link
 
-SEO REQUIREMENTS
-───────────────────────────────────────────────────────────────────────────────
-✓ Semantic HTML5 structure
-✓ Meta tags for all pages (title, description, Open Graph)
-✓ Structured data (Schema.org - Organization, Product, LocalBusiness)
-✓ XML Sitemap generation
-✓ Robots.txt configuration
-✓ Canonical URLs
-✓ Alt tags for all images
-✓ Internal linking strategy
+3. Hero.tsx (16,768 bytes)
+   - Full-viewport hero with gradient background
+   - "Technologies for Tomorrow" headline with gradient text
+   - "Made in India IT Hardware Solutions Since 2004" subheading
+   - CTA buttons: "Explore Products" and "Contact Sales"
+   - Animated floating workstation/tech visual (CSS)
+   - Particle background effects
+   - Stats bar: 20+ Years, 5000+ Clients, 6 Product Lines, 100% Make in India
+   - Wave SVG divider at bottom
 
-RESPONSIVE BREAKPOINTS
-───────────────────────────────────────────────────────────────────────────────
-Mobile Small:   320px - 375px
-Mobile:         376px - 640px
-Tablet:         641px - 768px
-Tablet Large:   769px - 1024px
-Desktop:        1025px - 1280px
-Desktop Large:  1281px - 1440px
-4K+:            1441px+
+4. TrustBar.tsx (3,866 bytes)
+   - Dual-row infinite scrolling marquee of partner logos
+   - Partners: Intel, AMD, Microsoft, NVIDIA, Make in India
+   - Grayscale logos with color on hover
 
-ACCESSIBILITY (WCAG 2.1 AA)
-───────────────────────────────────────────────────────────────────────────────
-✓ Keyboard navigation support
-✓ Screen reader compatibility (ARIA labels)
-✓ Color contrast ratio 4.5:1 minimum
-✓ Focus indicators visible
-✓ Alt text for images
-✓ Skip to content link
-✓ Form labels and error messages
+5. StatsCounter.tsx (4,765 bytes)
+   - 4-column animated counter section
+   - IntersectionObserver-based count-up animation
+   - Stats: 20+ Years, 5000+ Clients, 50+ Products, 100% Made in India
+   - Icons with background accents
 
+6. ProductCategories.tsx (9,140 bytes)
+   - 6-card grid: Workstations, Desktops, AIO, Mini PCs, KIOSK, Servers
+   - Each card: icon, name, tagline, description, "Explore" link
+   - Hover animations: lift, shadow, accent line
+   - Links to /products with category slug anchors
 
-═══════════════════════════════════════════════════════════════════════════════
-SECTION 5: CONTENT & ASSETS
-═══════════════════════════════════════════════════════════════════════════════
+7. WhyHLBS.tsx (10,819 bytes)
+   - "Why Choose HLBS?" section
+   - 6 feature cards with icons: Make in India, 20+ Years, ISO Standards,
+     Pan India Support, Custom Solutions, 3-Year Warranty
+   - Quality Policy image display
+   - Additional benefits: R&D Cell, Industry Solutions, Expert Team
 
-ALL CONTENT IS PROVIDED IN:
-📁 04_Content_Text/HLBS_Full_Website_Content.txt
+8. Awards.tsx (3,073 bytes)
+   - Dual-row infinite scrolling marquee of award/recognition images
+   - Images from /images/awards/ directory
 
-KEY INFORMATION:
-───────────────────────────────────────────────────────────────────────────────
-Company:        HLBS Tech (P) Ltd.
-Established:    December 2004
-Address:        243-B, Zone I, MP Nagar, Bhopal - 462011, MP, India
-Factory:        24/2D, Sector J.K. Road, Industrial Area, Govindpura, Bhopal
-Phone:          0755-4082900, 0755-4074072
-Mobile:         +91 98265 27444, +91 8889955229
-Toll Free:      1800 270 1244
-Email:          sales@hlbstech.com
-GSTIN:          23AABCH5020R1ZL
+9. Industries.tsx (11,218 bytes)
+   - Interactive industry vertical selector with 5 tabs
+   - Education, Government, Healthcare, Banking, Defense
+   - Each tab: headline, description, solutions list, recommended products
+   - Animated tab transitions
 
-PRODUCTS TO FEATURE:
-───────────────────────────────────────────────────────────────────────────────
-1. WORKSTATIONS (HLBS CMW-1000T series - 8 variants):
-   - Intel Core Ultra 9 285K / RTX 2000 Ada / 128GB RAM
-   - Intel Core i7-14700 / RTX A400 / 16GB RAM
-   - Intel Core i9-14900K / RTX A400 / 32GB RAM
-   - Intel Xeon Gold 6248 / RTX A1000 / 64GB ECC
-   - Intel Xeon W9-3475X / RTX 4500 Ada / 512GB ECC
-   - Intel Xeon W3-2435 / RTX A-series / 64GB ECC
-   - Intel Core i9-13900 / T1000 / 64GB RAM
+10. Testimonials.tsx (9,934 bytes)
+    - Swiper carousel of client testimonials
+    - Each testimonial: quote, client name, company, role, star rating
+    - 6 hardcoded testimonials from various sectors
+    - Custom pagination and navigation
 
-2. DESKTOPS: HLBS CM44 series
-
-3. ALL-IN-ONE: HLBS N24 (Intel i5-13500 and i7-14700 variants)
-
-4. MINI PC: Daksh series
-
-5. KIOSK: INFOK Information Kiosk
-
-6. SERVERS: CMX2000T (Intel Xeon Gold)
-
-CERTIFICATIONS TO DISPLAY:
-───────────────────────────────────────────────────────────────────────────────
-ISO 9001, ISO 14001, ISO 27001, ISO 50001, ISO 45001, ISO 20000:1
-SA 8000, CE, FCC, ROHS, BIS, EPR, ZED, Make in India
-
-IMAGES NEEDED:
-───────────────────────────────────────────────────────────────────────────────
-Use the download script provided to get all images from hlbstech.com:
-bash download_all_assets.sh
-
-Or create new:
-- Product photos: Clean white background, multiple angles
-- Hero images: Tech-themed, modern aesthetic
-- Isometric illustrations: For product categories (like Netweb)
-- Factory/Manufacturing: Real photos of Bhopal facility
-- Team photos: Professional headshots
+11. CTASection.tsx (4,511 bytes)
+    - Dark gradient CTA banner
+    - "Ready to Transform Your IT Infrastructure?"
+    - Two buttons: "Get a Quote" → /contact, "Browse Products" → /products
 
 
 ═══════════════════════════════════════════════════════════════════════════════
-SECTION 6: SPECIAL FEATURES
+SECTION 6: DATA LAYER (src/lib/data.ts)
 ═══════════════════════════════════════════════════════════════════════════════
 
-REQUIRED FEATURES:
-───────────────────────────────────────────────────────────────────────────────
-✓ Dark/Light mode toggle
-✓ Product comparison tool (compare 2-3 products side by side)
-✓ Request quote form (with product selection)
-✓ Live chat integration (WhatsApp Business or Tawk.to)
-✓ Search functionality (products, solutions, downloads)
-✓ Multi-language support (English + Hindi)
-✓ Cookie consent banner (GDPR compliant)
-✓ Back-to-top button
-✓ Sticky header on scroll
-✓ Loading skeletons for dynamic content
+This single file contains all product and company data:
 
-NICE-TO-HAVE FEATURES:
-───────────────────────────────────────────────────────────────────────────────
-○ Product configurator (build your own PC)
-○ 360° product viewer
-○ Video backgrounds in hero sections
-○ Blog/News section with CMS
-○ Customer portal (order tracking, support tickets)
-○ Dealer locator map
+INTERFACES:
+  ProductVariant — id, name, processor, chipset, graphics, os, memory, storage,
+                   display, connectivity?, power?, model, expansion?, network?,
+                   security?, warranty?, io?, pdfUrl?
+  Product — slug, category, categorySlug, name, tagline, description, features[],
+            variants[], badge?, image?
 
+EXPORTED DATA:
 
-═══════════════════════════════════════════════════════════════════════════════
-SECTION 7: DELIVERABLES EXPECTED
-═══════════════════════════════════════════════════════════════════════════════
+1. products: Product[] — 6 products, 36 total variants
+   ├── workstation-cmw1000t (30 variants) — Image: /images/products/workstation-cmw1000t.png
+   │   Each variant has pdfUrl → https://hlbstech.com/wp-content/uploads/2026/02/...
+   ├── desktop-cm44 (1 variant)
+   ├── aio-n24 (2 variants: i5-13500, i7-14700)
+   ├── minipc-daksh (1 variant)
+   ├── kiosk-infok (1 variant)
+   └── server-cmx2000t (1 variant)
 
-FROM DEVELOPER/AI:
-───────────────────────────────────────────────────────────────────────────────
-1. Complete source code (Next.js project)
-2. Responsive HTML/CSS/JS for all 24 pages
-3. Component library (reusable UI components)
-4. All assets optimized (images, fonts)
-5. SEO configuration (meta tags, sitemap)
-6. Performance optimization (lazy loading, code splitting)
-7. Accessibility compliance
-8. Documentation (setup instructions, component guide)
-9. Deployment ready (Vercel/Netlify configured)
+2. certifications: { quality[], product[], registrations[] }
+   ├── quality: 7 certifications (ISO 9001/14001/27001/20000/50001/45001, SA 8000)
+   ├── product: 6 certifications (CE, FCC, RoHS, BIS, EPR, BEE Energy Star)
+   └── registrations: 3 (Make in India, MSME, GST)
+   Each cert can have: name, desc, image, pdf
 
-TESTING CHECKLIST:
-───────────────────────────────────────────────────────────────────────────────
-□ All pages render correctly
-□ Responsive on all devices (test: 320px, 768px, 1024px, 1440px)
-□ All links work
-□ Forms validate and submit
-□ Images load properly
-□ Animations work smoothly
-□ Lighthouse score 95+
-□ Cross-browser test (Chrome, Firefox, Safari, Edge)
-□ Accessibility audit (axe or WAVE)
+3. solutions: Array — 5 industry verticals
+   Education, Government & PSUs, Healthcare, Banking & Finance, Defense
+   Each has: id, name, headline, description, solutions[], products[]
+
+4. downloads: Array — 10 downloadable PDF datasheets
+   Workstation (6), Server (1), Desktop (1), AIO (2)
+
+5. boardOfDirectors: Array — 4 members
+   Mr. Mitesh Kumar Lokwani (MD), Mr. Narendra Lokwani (Director),
+   Mr. Bihari Lal Lokwani (Co-Founder), Mrs. Meeta Talreja (Director)
+
+6. team: Array — 2 key contacts
+   Nitin Sahu (Sales Manager), Rashmi Dhote (General Manager)
 
 
 ═══════════════════════════════════════════════════════════════════════════════
-SECTION 8: INSPIRATION & REFERENCES
+SECTION 7: EXTERNAL INTEGRATIONS & APIs
 ═══════════════════════════════════════════════════════════════════════════════
 
-STUDY THESE CAREFULLY:
-───────────────────────────────────────────────────────────────────────────────
+1. Google Forms (Complaint Register + Service Request)
+   - Embedded via iframe
+   - Form URL: https://docs.google.com/forms/d/e/1FAIpQLSdSEHYkawqXBYsfTMlCYqfg7M9fVwTxbYkDQ8zhGtbMMzCTbw/viewform?embedded=true
+   - Client-side submission detection via iframe onLoad event
 
-RDP.in (https://www.rdp.in) - ADAPT THESE ELEMENTS:
-→ Hero section with gradient and stats counter
-→ "12 Years of Trust" section style
-→ Partnership badges layout (Intel, AMD, Microsoft)
-→ Product category cards with hover effects
-→ Make in India prominent placement
-→ Trust indicators (1Mn+ satisfied users)
-→ Clean, spacious layout
-→ Mobile menu design
+2. GitHub Releases API (Driver Downloads)
+   - Endpoint: https://api.github.com/repos/hlbstechsupport/hlbs-drivers/releases/latest
+   - Fetches GitHub release assets and maps them to boards/categories via FILE_MAP
+   - ~65 driver files across 10 board models
 
-Netwebindia.com (https://www.netwebindia.com) - ADAPT THESE ELEMENTS:
-→ Isometric 3D illustrations style
-→ Technical specification tables
-→ Solution-based navigation structure
-→ "500+ Supercomputing systems" metric display
-→ Professional color scheme (blues/cyans)
-→ Industry vertical pages
-→ Product naming strategy (Tyrone brand)
-→ Technical depth without clutter
+3. Google Drive Links (Document Repositories)
+   - Windows Certification docs: https://drive.google.com/drive/folders/1Cf4fnPDnPVl_2PJnxUms1GSSKoucLn2l
+   - Linux Certification docs: https://drive.google.com/drive/folders/1L6yNJ8J8VWpwf-RpeCy6zjO4oNQqKlmp
+   - Recovery Images: https://drive.google.com/drive/folders/17VdqRV85Z25aba_3YzhiP9ukrosjHP5E
+   - Diagnostic Tool download: https://drive.google.com/uc?export=download&id=1CdoDoDP8GRWqTIS-MuOGhPz3tuWDWDTe
 
-COMBINE BOTH:
-→ RDP's consumer appeal + Netweb's technical credibility
-→ RDP's animations + Netweb's structured layout
-→ RDP's trust badges + Netweb's isometric illustrations
-→ RDP's product cards + Netweb's spec tables
+4. Google Maps (Contact Page)
+   - Embedded iframe for HLBS office location in Bhopal
+
+5. NVIDIA Drivers (ISV Certifications Page)
+   - External link: http://www.nvidia.com/object/quadro-certified-drivers.html
+
+6. External PDF Datasheets (Product Pages)
+   - Workstation datasheets hosted at https://hlbstech.com/wp-content/uploads/2026/02/
+   - 30 different PDF URLs for workstation variants
+
+7. Google Fonts
+   - Inter, Poppins, JetBrains Mono loaded via @import in globals.css
 
 
 ═══════════════════════════════════════════════════════════════════════════════
-FINAL NOTES
+SECTION 8: CONTACT DETAILS (as implemented across the site)
 ═══════════════════════════════════════════════════════════════════════════════
 
-SUCCESS CRITERIA:
-✓ Website looks modern and professional (2025 standards)
-✓ Clearly communicates "Made in India" and "20+ years experience"
-✓ Easy to navigate and find products
-✓ Loads fast and works on all devices
-✓ Generates leads (quote requests, contact forms)
-✓ Ranks well on Google (SEO optimized)
-✓ Reflects both RDP.in's modern appeal and Netweb's technical authority
+Corporate Office:
+  243-B, Zone I, MP Nagar, Bhopal – 462011, MP, India
 
-TIMELINE: 2-3 weeks for complete development
-BUDGET: [To be determined based on scope]
+Manufacturing Unit:
+  24/2D, Sector J.K. Road, Industrial Area, Govindpura, Bhopal
 
-CONTACT FOR QUESTIONS:
-HLBS Tech (P) Ltd.
+Phone Numbers:
+  Landline: 0755-4082900, 0755-4074072
+  Mobile:   +91 98265 27444, +91 8889955229
+  Toll Free: 1800 889 8244
+
 Email: sales@hlbstech.com
-Phone: 0755-4082900
+WhatsApp: +91 98265 27444
+Business Hours: Monday - Saturday, 9:30 AM - 6:30 PM IST
+GSTIN: 23AABCH5020R1ZL
+
+Key Contacts:
+  Nitin Sahu — Sales Manager — +91-8889933112 — sales5@hlbstech.com
+  Rashmi Dhote — General Manager — +91-9826527444 — rashmi@hlbstech.com
+
 
 ═══════════════════════════════════════════════════════════════════════════════
-END OF PROMPT
+SECTION 9: STATIC ASSETS
+═══════════════════════════════════════════════════════════════════════════════
+
+public/images/
+  ├── Homepage/              ← Hero section images
+  ├── products/              ← Product images (workstation-cmw1000t.png, desktop.jpg,
+  │                            aio.jpg, minipc.jpg, kiosk.jpg, server.jpg)
+  ├── certifications/        ← Certification logos (iso-9001.jpg, ce.png, fcc.gif, etc.)
+  ├── awards/                ← Award images for marquee
+  ├── logo/                  ← HLBS logo files
+  ├── solutions/             ← Solution/industry images
+  ├── technology_partners/   ← Intel, AMD, Microsoft, NVIDIA logos
+  ├── trusted_all_over_india/ ← Trust partner logos
+  ├── about-hlbs.jpg         ← About page image
+  └── quality-policy.png     ← Quality policy document image
+
+public/pdfs/
+  ├── certifications/        ← PDF files for ISO, CE, FCC, BIS, etc.
+  └── [product datasheets]   ← PDF datasheets for products
+
+
+═══════════════════════════════════════════════════════════════════════════════
+SECTION 10: SEO & METADATA
+═══════════════════════════════════════════════════════════════════════════════
+
+Root Layout Metadata (layout.tsx):
+  Title: "HLBS Tech (P) Ltd. | Technologies for Tomorrow | Made in India IT Hardware"
+  Description: "HLBS Tech manufactures world-class Workstations, Desktops, All-in-One PCs,
+    Mini PCs, KIOSK, and Servers. Made in India IT hardware solutions since 2004.
+    Serving 5000+ clients nationwide."
+  Keywords: "HLBS Tech, workstation, desktop, AIO PC, mini PC, KIOSK, server,
+    Made in India, IT hardware, Bhopal, computer manufacturer"
+  OpenGraph: title, description, url (hlbstech.com), siteName, type (website)
+
+HTML: <html lang="en" className="scroll-smooth">
+Body: <body className="font-body antialiased">
+
+
+═══════════════════════════════════════════════════════════════════════════════
+SECTION 11: FEATURES NOT IMPLEMENTED (from original prompt)
+═══════════════════════════════════════════════════════════════════════════════
+
+The following features from the original design prompt are NOT implemented:
+  ✗ Dark/Light mode toggle
+  ✗ Product comparison tool
+  ✗ Multi-language support (English + Hindi)
+  ✗ Cookie consent banner
+  ✗ XML Sitemap generation
+  ✗ Structured data (Schema.org)
+  ✗ Loading skeleton states (shimmer class exists but not widely used)
+  ✗ Product configurator
+  ✗ 360° product viewer
+  ✗ Video backgrounds
+  ✗ Customer portal
+  ✗ Dealer locator map
+  ✗ Blog CMS integration (posts are hardcoded)
+  ✗ Contact form backend (form shows success UI but doesn't send data)
+  ✗ Search functionality (product search exists, but no global site search)
+  ✗ Live chat integration
+
+
+═══════════════════════════════════════════════════════════════════════════════
+END OF DOCUMENTATION
 ═══════════════════════════════════════════════════════════════════════════════

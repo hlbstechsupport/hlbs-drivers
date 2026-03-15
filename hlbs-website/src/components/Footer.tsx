@@ -94,13 +94,13 @@ export default function Footer() {
                         </p>
                         <div className="space-y-3 mb-6">
                             <a
-                                href="tel:18002701244"
+                                href="tel:18008898244"
                                 className="flex items-center gap-2.5 text-sm hover:text-cyan transition-colors group"
                             >
                                 <div className="w-8 h-8 rounded-lg bg-cyan/10 group-hover:bg-cyan/20 flex items-center justify-center transition-colors">
                                     <Phone size={14} className="text-cyan" />
                                 </div>
-                                Toll Free: 1800 270 1244
+                                Toll Free: 1800 889 8244
                             </a>
                             <a
                                 href="mailto:sales@hlbstech.com"

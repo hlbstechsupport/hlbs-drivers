@@ -1,13 +1,11 @@
 "use client";
-import { useState } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import {
     ClipboardList,
-    Send,
     CheckCircle,
-    Upload,
     Copy,
     ArrowRight,
 } from "lucide-react";
@@ -25,23 +23,31 @@ export default function ComplaintRegisterPage() {
     const [submitted, setSubmitted] = useState(false);
     const [refId, setRefId] = useState("");
     const [copied, setCopied] = useState(false);
-    const [fileName, setFileName] = useState("");
+    const formReady = useRef(false);
 
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault();
-        const id = generateRefId();
-        setRefId(id);
-        setSubmitted(true);
-    };
+    // Wait for the form to fully initialize before listening for submission
+    // Google Forms triggers multiple load events during initial render
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            formReady.current = true;
+        }, 4000); // 4 seconds to let the form fully load
+        return () => clearTimeout(timer);
+    }, []);
+
+    const handleIframeLoad = useCallback(() => {
+        // Only treat as submission after the form has fully initialized
+        if (formReady.current) {
+            const id = generateRefId();
+            setRefId(id);
+            setSubmitted(true);
+        }
+    }, []);
 
     const copyRef = () => {
         navigator.clipboard.writeText(refId);
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
     };
-
-    const inputClass =
-        "w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-white text-navy placeholder:text-slate/40 focus:outline-none focus:ring-2 focus:ring-cyan/30 focus:border-cyan/30 transition-all text-sm";
 
     return (
         <main>
@@ -131,104 +137,29 @@ export default function ComplaintRegisterPage() {
                                 </motion.div>
                             ) : (
                                 <>
-                                    <div className="flex items-center gap-3 mb-8">
+                                    <div className="flex items-center gap-3 mb-6">
                                         <div className="w-12 h-12 rounded-2xl bg-cyan/10 flex items-center justify-center">
                                             <ClipboardList size={24} className="text-cyan" />
                                         </div>
                                         <div>
                                             <h2 className="heading-sm text-navy">Submit a Complaint</h2>
-                                            <p className="text-xs text-slate mt-0.5">Fill in the details below to register your complaint</p>
+                                            <p className="text-xs text-slate mt-0.5">Fill in the form below and submit to register your complaint</p>
                                         </div>
                                     </div>
 
-                                    <form onSubmit={handleSubmit} className="space-y-5">
-                                        <div className="grid sm:grid-cols-2 gap-5">
-                                            <div>
-                                                <label className="block text-xs font-semibold text-navy mb-2 uppercase tracking-wider">
-                                                    Full Name <span className="text-saffron">*</span>
-                                                </label>
-                                                <input type="text" required placeholder="Enter your full name" className={inputClass} />
-                                            </div>
-                                            <div>
-                                                <label className="block text-xs font-semibold text-navy mb-2 uppercase tracking-wider">
-                                                    Email Address <span className="text-saffron">*</span>
-                                                </label>
-                                                <input type="email" required placeholder="Enter your email" className={inputClass} />
-                                            </div>
-                                        </div>
-
-                                        <div className="grid sm:grid-cols-2 gap-5">
-                                            <div>
-                                                <label className="block text-xs font-semibold text-navy mb-2 uppercase tracking-wider">
-                                                    Phone Number
-                                                </label>
-                                                <input type="tel" placeholder="Enter phone number" className={inputClass} />
-                                            </div>
-                                            <div>
-                                                <label className="block text-xs font-semibold text-navy mb-2 uppercase tracking-wider">
-                                                    Product Model <span className="text-saffron">*</span>
-                                                </label>
-                                                <select required className={inputClass} defaultValue="">
-                                                    <option value="" disabled>Select product model</option>
-                                                    <option>CMW-1000T Workstation</option>
-                                                    <option>CM44 Desktop</option>
-                                                    <option>N24 All-in-One PC</option>
-                                                    <option>Daksh Mini PC</option>
-                                                    <option>INFOK KIOSK</option>
-                                                    <option>CMX2000T Server</option>
-                                                    <option>Other</option>
-                                                </select>
-                                            </div>
-                                        </div>
-
-                                        <div>
-                                            <label className="block text-xs font-semibold text-navy mb-2 uppercase tracking-wider">
-                                                Serial Number <span className="text-saffron">*</span>
-                                            </label>
-                                            <input type="text" required placeholder="Enter product serial number" className={inputClass} />
-                                        </div>
-
-                                        <div>
-                                            <label className="block text-xs font-semibold text-navy mb-2 uppercase tracking-wider">
-                                                Issue Description <span className="text-saffron">*</span>
-                                            </label>
-                                            <textarea
-                                                required
-                                                rows={5}
-                                                placeholder="Describe the issue you are experiencing in detail..."
-                                                className={`${inputClass} resize-none`}
-                                            />
-                                        </div>
-
-                                        {/* File Upload */}
-                                        <div>
-                                            <label className="block text-xs font-semibold text-navy mb-2 uppercase tracking-wider">
-                                                Attach File (Optional)
-                                            </label>
-                                            <label className="flex items-center gap-3 px-4 py-3.5 rounded-xl border-2 border-dashed border-gray-200 bg-gray-50/50 hover:border-cyan/40 hover:bg-cyan/5 transition-all cursor-pointer group">
-                                                <div className="w-10 h-10 rounded-xl bg-white border border-gray-200 group-hover:border-cyan/30 flex items-center justify-center transition-colors">
-                                                    <Upload size={18} className="text-slate/50 group-hover:text-cyan transition-colors" />
-                                                </div>
-                                                <div>
-                                                    <p className="text-sm text-navy font-medium">
-                                                        {fileName || "Click to upload an image or document"}
-                                                    </p>
-                                                    <p className="text-[11px] text-slate/60">PNG, JPG, PDF up to 10MB</p>
-                                                </div>
-                                                <input
-                                                    type="file"
-                                                    className="hidden"
-                                                    accept="image/*,.pdf"
-                                                    onChange={(e) => setFileName(e.target.files?.[0]?.name || "")}
-                                                />
-                                            </label>
-                                        </div>
-
-                                        <button type="submit" className="btn-primary group w-full sm:w-auto">
-                                            <Send size={16} className="mr-2" />
-                                            Submit Complaint
-                                        </button>
-                                    </form>
+                                    {/* Embedded Google Form */}
+                                    <div className="w-full rounded-xl overflow-hidden border border-gray-100">
+                                        <iframe
+                                            src="https://docs.google.com/forms/d/e/1FAIpQLSdSEHYkawqXBYsfTMlCYqfg7M9fVwTxbYkDQ8zhGtbMMzCTbw/viewform?embedded=true"
+                                            width="100%"
+                                            height="900"
+                                            className="w-full border-0"
+                                            title="HLBS Complaint Registration Form"
+                                            onLoad={handleIframeLoad}
+                                        >
+                                            Loading…
+                                        </iframe>
+                                    </div>
                                 </>
                             )}
                         </div>
@@ -240,3 +171,4 @@ export default function ComplaintRegisterPage() {
         </main>
     );
 }
+

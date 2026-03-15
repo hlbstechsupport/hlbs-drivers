@@ -1,8 +1,9 @@
 "use client";
 import { motion } from "framer-motion";
+import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { certifications, team, boardOfDirectors } from "@/lib/data";
+import { certifications, boardOfDirectors } from "@/lib/data";
 import {
     Building2,
     Calendar,
@@ -14,10 +15,10 @@ import {
     Factory,
     Beaker,
     ShieldCheck,
-    Mail,
-    Phone,
     ArrowRight,
     CheckCircle,
+    Download,
+    ExternalLink,
 } from "lucide-react";
 
 const timeline = [
@@ -33,6 +34,7 @@ const timeline = [
     { year: "2024", event: "Launched CMW-1000T Workstation & CMX2000T Server series" },
     { year: "2025", event: "Planning new state-of-the-art manufacturing unit in Bhopal IT Park" },
 ];
+
 
 export default function AboutPage() {
     return (
@@ -447,7 +449,7 @@ export default function AboutPage() {
                 </div>
             </section>
 
-            {/* Core Team — Board of Directors */}
+            {/* Core Team — Board of Directors (Key Contacts REMOVED) */}
             <section className="section-padding bg-offwhite" id="team">
                 <div className="container-max">
                     <motion.div
@@ -487,54 +489,10 @@ export default function AboutPage() {
                             </motion.div>
                         ))}
                     </div>
-
-                    {/* Sales Contacts */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        className="mt-16"
-                    >
-                        <h3 className="heading-md text-navy text-center mb-8">Key Contacts</h3>
-                        <div className="flex flex-wrap justify-center gap-6 max-w-3xl mx-auto">
-                            {team.map((member, i) => (
-                                <motion.div
-                                    key={member.name}
-                                    initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ delay: i * 0.1 }}
-                                    className="bg-white rounded-2xl p-8 text-center shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 w-full sm:w-72 border border-gray-100/50 group"
-                                >
-                                    <div className="w-24 h-24 rounded-full bg-gradient-to-br from-cyan/20 to-saffron/20 flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform duration-300 ring-4 ring-white shadow-lg">
-                                        <span className="text-3xl font-heading font-bold text-navy">
-                                            {member.name.split(" ").map((n) => n[0]).join("")}
-                                        </span>
-                                    </div>
-                                    <h3 className="font-heading font-bold text-navy text-lg">{member.name}</h3>
-                                    <p className="text-sm text-saffron font-heading font-semibold mb-4">{member.role}</p>
-                                    <div className="space-y-2 pt-4 border-t border-gray-100/80">
-                                        <a href={`tel:${member.phone}`} className="flex items-center justify-center gap-2 text-xs text-slate hover:text-cyan transition-colors group/link">
-                                            <div className="w-7 h-7 rounded-lg bg-gray-50 group-hover/link:bg-cyan/10 flex items-center justify-center transition-colors">
-                                                <Phone size={12} className="text-slate/50 group-hover/link:text-cyan" />
-                                            </div>
-                                            {member.phone}
-                                        </a>
-                                        <a href={`mailto:${member.email}`} className="flex items-center justify-center gap-2 text-xs text-slate hover:text-cyan transition-colors group/link">
-                                            <div className="w-7 h-7 rounded-lg bg-gray-50 group-hover/link:bg-cyan/10 flex items-center justify-center transition-colors">
-                                                <Mail size={12} className="text-slate/50 group-hover/link:text-cyan" />
-                                            </div>
-                                            {member.email}
-                                        </a>
-                                    </div>
-                                </motion.div>
-                            ))}
-                        </div>
-                    </motion.div>
                 </div>
             </section>
 
-            {/* Certifications */}
+            {/* Certifications — Enhanced with interactive cards, large logos, and PDF downloads */}
             <section className="section-padding bg-white">
                 <div className="container-max">
                     <motion.div
@@ -547,89 +505,92 @@ export default function AboutPage() {
                         <h2 className="heading-lg text-navy mb-4">
                             Quality <span className="gradient-text">Standards</span>
                         </h2>
+                        <p className="text-body max-w-2xl mx-auto">
+                            HLBS Tech maintains the highest quality standards with internationally recognized certifications
+                        </p>
                     </motion.div>
 
-                    <div className="grid md:grid-cols-3 gap-6">
-                        {/* Quality */}
+                    {/* Category headers with cert cards */}
+                    {[
+                        { title: "Quality Certifications", icon: ShieldCheck, color: "cyan", certs: certifications.quality },
+                        { title: "Product Certifications", icon: Award, color: "saffron", certs: certifications.product },
+                        { title: "Registrations", icon: Building2, color: "cyan", certs: certifications.registrations },
+                    ].map((group, gi) => (
                         <motion.div
+                            key={group.title}
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            className="bg-gray-50/80 rounded-2xl p-7 hover:bg-gray-50 transition-colors border border-gray-100/50"
+                            transition={{ delay: gi * 0.1 }}
+                            className="mb-12 last:mb-0"
                         >
-                            <div className="flex items-center gap-3 mb-5">
-                                <div className="w-11 h-11 rounded-xl bg-cyan/10 flex items-center justify-center">
-                                    <ShieldCheck size={22} className="text-cyan" />
+                            <div className="flex items-center gap-3 mb-6">
+                                <div className={`w-11 h-11 rounded-xl ${group.color === "cyan" ? "bg-cyan/10" : "bg-saffron/10"} flex items-center justify-center`}>
+                                    <group.icon size={22} className={group.color === "cyan" ? "text-cyan" : "text-saffron"} />
                                 </div>
-                                <h3 className="font-heading font-bold text-navy">Quality Certifications</h3>
+                                <h3 className="font-heading font-bold text-navy text-lg">{group.title}</h3>
                             </div>
-                            <div className="space-y-2.5">
-                                {certifications.quality.map((c) => (
-                                    <div key={c.name} className="flex items-start gap-2.5 text-sm group">
-                                        <div className="w-1.5 h-1.5 rounded-full bg-cyan mt-2 flex-shrink-0 group-hover:scale-150 transition-transform" />
-                                        <div>
-                                            <span className="font-mono text-navy font-semibold text-xs">{c.name}</span>
-                                            <span className="text-slate/70"> — {c.desc}</span>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                        </motion.div>
 
-                        {/* Product */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: 0.1 }}
-                            className="bg-gray-50/80 rounded-2xl p-7 hover:bg-gray-50 transition-colors border border-gray-100/50"
-                        >
-                            <div className="flex items-center gap-3 mb-5">
-                                <div className="w-11 h-11 rounded-xl bg-saffron/10 flex items-center justify-center">
-                                    <Award size={22} className="text-saffron" />
-                                </div>
-                                <h3 className="font-heading font-bold text-navy">Product Certifications</h3>
-                            </div>
-                            <div className="space-y-2.5">
-                                {certifications.product.map((c) => (
-                                    <div key={c.name} className="flex items-start gap-2.5 text-sm group">
-                                        <div className="w-1.5 h-1.5 rounded-full bg-saffron mt-2 flex-shrink-0 group-hover:scale-150 transition-transform" />
-                                        <div>
-                                            <span className="font-mono text-navy font-semibold text-xs">{c.name}</span>
-                                            <span className="text-slate/70"> — {c.desc}</span>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                        </motion.div>
+                            <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                                {group.certs.map((cert, ci) => (
+                                    <motion.div
+                                        key={cert.name}
+                                        initial={{ opacity: 0, y: 15 }}
+                                        whileInView={{ opacity: 1, y: 0 }}
+                                        viewport={{ once: true }}
+                                        transition={{ delay: ci * 0.05 }}
+                                        className={`group relative bg-white rounded-2xl border-2 border-gray-100/80 hover:border-${group.color === "cyan" ? "cyan" : "saffron"}/40 p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer overflow-hidden`}
+                                    >
+                                        {/* Hover glow */}
+                                        <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${group.color === "cyan" ? "bg-gradient-to-br from-cyan/[0.03] to-transparent" : "bg-gradient-to-br from-saffron/[0.03] to-transparent"}`} />
 
-                        {/* Registrations */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: 0.2 }}
-                            className="bg-gray-50/80 rounded-2xl p-7 hover:bg-gray-50 transition-colors border border-gray-100/50"
-                        >
-                            <div className="flex items-center gap-3 mb-5">
-                                <div className="w-11 h-11 rounded-xl bg-cyan/10 flex items-center justify-center">
-                                    <Building2 size={22} className="text-cyan" />
-                                </div>
-                                <h3 className="font-heading font-bold text-navy">Registrations</h3>
-                            </div>
-                            <div className="space-y-2.5">
-                                {certifications.registrations.map((c) => (
-                                    <div key={c.name} className="flex items-start gap-2.5 text-sm group">
-                                        <div className="w-1.5 h-1.5 rounded-full bg-cyan mt-2 flex-shrink-0 group-hover:scale-150 transition-transform" />
-                                        <div>
-                                            <span className="font-mono text-navy font-semibold text-xs">{c.name}</span>
-                                            <span className="text-slate/70"> — {c.desc}</span>
+                                        <div className="relative z-10">
+                                            {/* Logo */}
+                                            {cert.image ? (
+                                                <div className="w-full h-20 flex items-center justify-center mb-4 bg-gray-50/50 rounded-xl p-3 group-hover:bg-gray-50 transition-colors">
+                                                    <Image
+                                                        src={cert.image}
+                                                        alt={cert.name}
+                                                        width={100}
+                                                        height={70}
+                                                        className="object-contain max-h-16 w-auto group-hover:scale-110 transition-transform duration-300"
+                                                    />
+                                                </div>
+                                            ) : (
+                                                <div className={`w-full h-20 flex items-center justify-center mb-4 rounded-xl ${group.color === "cyan" ? "bg-cyan/5" : "bg-saffron/5"} group-hover:scale-105 transition-transform`}>
+                                                    <span className={`text-3xl font-heading font-bold ${group.color === "cyan" ? "text-cyan/30" : "text-saffron/30"}`}>
+                                                        {cert.name.substring(0, 3)}
+                                                    </span>
+                                                </div>
+                                            )}
+
+                                            {/* Name & Description */}
+                                            <h4 className="font-heading font-bold text-navy text-sm mb-1">{cert.name}</h4>
+                                            <p className="text-xs text-slate/70 mb-4 leading-relaxed">{cert.desc}</p>
+
+                                            {/* Download button */}
+                                            {cert.pdf ? (
+                                                <a
+                                                    href={cert.pdf}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    download
+                                                    className={`inline-flex items-center gap-2 text-xs font-heading font-semibold ${group.color === "cyan" ? "text-cyan hover:text-cyan/80" : "text-saffron hover:text-saffron/80"} transition-colors group/dl`}
+                                                    onClick={(e) => e.stopPropagation()}
+                                                >
+                                                    <Download size={14} />
+                                                    Download Certificate
+                                                    <ExternalLink size={10} className="opacity-0 group-hover/dl:opacity-100 transition-opacity" />
+                                                </a>
+                                            ) : (
+                                                <span className="text-xs text-slate/40 font-heading">Certificate on file</span>
+                                            )}
                                         </div>
-                                    </div>
+                                    </motion.div>
                                 ))}
                             </div>
                         </motion.div>
-                    </div>
+                    ))}
                 </div>
             </section>
 

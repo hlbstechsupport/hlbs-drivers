@@ -71,7 +71,7 @@ export default function ContactPage() {
                 <div className="container-max">
                     <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                         {[
-                            { icon: Phone, label: "Toll Free", value: "1800 270 1244", href: "tel:18002701244", color: "text-cyan", bg: "bg-cyan/10" },
+                            { icon: Phone, label: "Toll Free", value: "1800 889 8244", href: "tel:18008898244", color: "text-cyan", bg: "bg-cyan/10" },
                             { icon: Phone, label: "Office", value: "0755-4082900", href: "tel:07554082900", color: "text-saffron", bg: "bg-saffron/10" },
                             { icon: Mail, label: "Email", value: "sales@hlbstech.com", href: "mailto:sales@hlbstech.com", color: "text-cyan", bg: "bg-cyan/10" },
                             { icon: Clock, label: "Business Hours", value: "Mon-Sat: 9AM-6PM", href: null, color: "text-saffron", bg: "bg-saffron/10" },
@@ -237,61 +237,107 @@ export default function ContactPage() {
                             viewport={{ once: true }}
                             className="lg:col-span-2 space-y-6"
                         >
-                            {/* Head Office */}
+                            {/* Registered Office */}
                             <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100/50 hover:shadow-lg transition-shadow duration-300">
                                 <div className="flex items-center gap-3 mb-4">
                                     <div className="w-11 h-11 rounded-xl bg-cyan/10 flex items-center justify-center">
                                         <Building2 size={22} className="text-cyan" />
                                     </div>
-                                    <h3 className="font-heading font-bold text-navy">Head Office</h3>
+                                    <h3 className="font-heading font-bold text-navy">Registered Office</h3>
                                 </div>
                                 <div className="space-y-3 text-sm text-slate">
                                     <div className="flex items-start gap-2.5">
                                         <MapPin size={14} className="text-cyan mt-1 flex-shrink-0" />
-                                        <span>243-B, Zone I, MP Nagar, Bhopal (M.P.) - 462011, India</span>
+                                        <span>243-B, Zone-1, M.P. Nagar, Bhopal (Madhya Pradesh) - 462011, India</span>
                                     </div>
                                     <div className="flex items-center gap-2.5">
                                         <Phone size={14} className="text-cyan flex-shrink-0" />
-                                        <span>0755-4082900, 0755-4074072</span>
+                                        <span>+91-755-4082900</span>
                                     </div>
                                     <div className="flex items-center gap-2.5">
                                         <Phone size={14} className="text-cyan flex-shrink-0" />
-                                        <span>+91 98265 27444, +91 8889955229</span>
+                                        <span>Fax: +91-755-4082906</span>
                                     </div>
                                     <div className="flex items-center gap-2.5">
                                         <Mail size={14} className="text-cyan flex-shrink-0" />
-                                        <span>sales@hlbstech.com, hlbs@hlbstech.com</span>
+                                        <span>sales@hlbstech.com</span>
+                                    </div>
+                                </div>
+                                <div className="mt-4 pt-4 border-t border-gray-100">
+                                    <p className="text-xs font-heading font-bold text-navy mb-2 uppercase tracking-wider">Sales & Marketing</p>
+                                    <div className="space-y-2 text-sm text-slate">
+                                        <div className="flex items-center gap-2.5">
+                                            <Phone size={14} className="text-cyan flex-shrink-0" />
+                                            <span>+91-755-4082900</span>
+                                        </div>
+                                        <div className="flex items-center gap-2.5">
+                                            <Mail size={14} className="text-cyan flex-shrink-0" />
+                                            <span>sales@hlbstech.com</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="mt-4 pt-4 border-t border-gray-100">
+                                    <div className="flex items-center gap-2.5 text-sm">
+                                        <Phone size={14} className="text-green-500 flex-shrink-0" />
+                                        <span className="font-heading font-bold text-navy">Toll Free: <a href="tel:18008898244" className="text-cyan hover:underline">1800 889 8244</a></span>
                                     </div>
                                 </div>
                             </div>
 
-                            {/* Factory */}
+                            {/* Registered Office Map */}
+                            <div className="bg-white rounded-2xl p-3 shadow-sm overflow-hidden border border-gray-100/50">
+                                <iframe
+                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3666.2744686839397!2d77.42442!3d23.233249!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x397c425d04b5db2d%3A0x4b4a1a6df1a3f06a!2sHlbs%20Tech%20Pvt.%20Ltd.%20(A)!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin"
+                                    width="100%"
+                                    height="220"
+                                    style={{ border: 0, borderRadius: "12px" }}
+                                    allowFullScreen
+                                    loading="lazy"
+                                    referrerPolicy="no-referrer-when-downgrade"
+                                    title="HLBS Tech Registered Office - M.P. Nagar, Bhopal"
+                                />
+                            </div>
+
+                            {/* Industrial Unit */}
                             <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100/50 hover:shadow-lg transition-shadow duration-300">
                                 <div className="flex items-center gap-3 mb-4">
                                     <div className="w-11 h-11 rounded-xl bg-saffron/10 flex items-center justify-center">
                                         <Factory size={22} className="text-saffron" />
                                     </div>
-                                    <h3 className="font-heading font-bold text-navy">Manufacturing Unit</h3>
+                                    <h3 className="font-heading font-bold text-navy">Industrial Unit</h3>
                                 </div>
                                 <div className="space-y-3 text-sm text-slate">
                                     <div className="flex items-start gap-2.5">
                                         <MapPin size={14} className="text-saffron mt-1 flex-shrink-0" />
-                                        <span>24/2D, Sector J.K. Road, Industrial Area, Govindpura, Bhopal</span>
+                                        <span>24/2, D Sector, Govindpura Industrial Area, J.K. Road, Bhopal</span>
+                                    </div>
+                                </div>
+                                <div className="mt-4 pt-4 border-t border-gray-100">
+                                    <p className="text-xs font-heading font-bold text-navy mb-2 uppercase tracking-wider">Support</p>
+                                    <div className="space-y-2 text-sm text-slate">
+                                        <div className="flex items-center gap-2.5">
+                                            <Phone size={14} className="text-saffron flex-shrink-0" />
+                                            <span>+91-755-4082934</span>
+                                        </div>
+                                        <div className="flex items-center gap-2.5">
+                                            <Mail size={14} className="text-saffron flex-shrink-0" />
+                                            <span>support@hlbstech.com</span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
 
-                            {/* Map */}
+                            {/* Industrial Unit Map */}
                             <div className="bg-white rounded-2xl p-3 shadow-sm overflow-hidden border border-gray-100/50">
                                 <iframe
-                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3666.2744686839397!2d77.42442!3d23.233249!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDEzJzU5LjciTiA3N8KwMjUnMjguMCJF!5e0!3m2!1sen!2sin!4v1600000000000!5m2!1sen!2sin"
+                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3665.6!2d77.4654!3d23.2507!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x397c69d10fe8c505%3A0xd739e3a4b3b9cfd4!2sHLBS%20Tech%20Pvt%20Ltd!5e0!3m2!1sen!2sin!4v1710000000001!5m2!1sen!2sin"
                                     width="100%"
-                                    height="250"
+                                    height="220"
                                     style={{ border: 0, borderRadius: "12px" }}
                                     allowFullScreen
                                     loading="lazy"
                                     referrerPolicy="no-referrer-when-downgrade"
-                                    title="HLBS Tech Location"
+                                    title="HLBS Tech Industrial Unit - Govindpura, Bhopal"
                                 />
                             </div>
 

@@ -1,10 +1,11 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { products } from "@/lib/data";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import {
     Download,
     ChevronRight,
@@ -20,12 +21,34 @@ import {
     Check,
 } from "lucide-react";
 
-export default function ProductDetailPage() {
+function ProductDetailContent() {
     const params = useParams();
+    const searchParams = useSearchParams();
     const slug = params.slug as string;
     const product = products.find((p) => p.slug === slug);
-    const [selectedVariant, setSelectedVariant] = useState(0);
+
+    // Determine initial variant from query param
+    const variantParam = searchParams.get("variant");
+    const initialVariant = (() => {
+        if (variantParam && product) {
+            const idx = product.variants.findIndex((v) => v.id === variantParam);
+            return idx >= 0 ? idx : 0;
+        }
+        return 0;
+    })();
+
+    const [selectedVariant, setSelectedVariant] = useState(initialVariant);
     const [activeTab, setActiveTab] = useState("specs");
+
+    // Update selected variant when query param changes
+    useEffect(() => {
+        if (variantParam && product) {
+            const idx = product.variants.findIndex((v) => v.id === variantParam);
+            if (idx >= 0) {
+                setSelectedVariant(idx);
+            }
+        }
+    }, [variantParam, product]);
 
     if (!product) {
         return (
@@ -89,29 +112,33 @@ export default function ProductDetailPage() {
                             transition={{ duration: 0.5 }}
                         >
                             <div className="bg-white rounded-2xl shadow-sm p-8 sticky top-24">
-                                <div className="aspect-square bg-gradient-to-br from-navy/5 to-navy/10 rounded-xl flex items-center justify-center relative overflow-hidden">
-                                    {/* Decorative product visual */}
-                                    <div className="relative">
-                                        <div className="w-48 h-32 bg-gradient-to-br from-navy-light to-navy border-2 border-cyan/20 rounded-xl shadow-2xl overflow-hidden">
-                                            <div className="w-full h-full p-3 flex flex-col">
-                                                <div className="flex gap-1 mb-2">
-                                                    <div className="w-1.5 h-1.5 rounded-full bg-saffron/60" />
-                                                    <div className="w-1.5 h-1.5 rounded-full bg-cyan/40" />
-                                                    <div className="w-1.5 h-1.5 rounded-full bg-green-400/40" />
-                                                </div>
-                                                <div className="flex-1 flex items-center justify-center">
-                                                    <div className="w-12 h-12 rounded-lg bg-accent-gradient opacity-60 flex items-center justify-center">
-                                                        <span className="text-navy font-bold">H</span>
+                                <div className="aspect-square bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl flex items-center justify-center relative overflow-hidden">
+                                    {product.image ? (
+                                        <Image
+                                            src={product.image}
+                                            alt={product.name}
+                                            width={400}
+                                            height={400}
+                                            className="object-contain w-auto h-[80%] transition-transform duration-500 hover:scale-105"
+                                        />
+                                    ) : (
+                                        <div className="relative">
+                                            <div className="w-48 h-32 bg-gradient-to-br from-navy-light to-navy border-2 border-cyan/20 rounded-xl shadow-2xl overflow-hidden">
+                                                <div className="w-full h-full p-3 flex flex-col">
+                                                    <div className="flex gap-1 mb-2">
+                                                        <div className="w-1.5 h-1.5 rounded-full bg-saffron/60" />
+                                                        <div className="w-1.5 h-1.5 rounded-full bg-cyan/40" />
+                                                        <div className="w-1.5 h-1.5 rounded-full bg-green-400/40" />
+                                                    </div>
+                                                    <div className="flex-1 flex items-center justify-center">
+                                                        <div className="w-12 h-12 rounded-lg bg-accent-gradient opacity-60 flex items-center justify-center">
+                                                            <span className="text-navy font-bold">H</span>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                        <div className="w-12 h-4 bg-slate/20 mx-auto rounded-b-sm" />
-                                        <div className="w-20 h-1.5 bg-slate/10 mx-auto rounded-full" />
-                                    </div>
-                                    {product.badge && (
-                                        <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-cta-gradient text-white text-xs font-semibold">
-                                            {product.badge}
+                                            <div className="w-12 h-4 bg-slate/20 mx-auto rounded-b-sm" />
+                                            <div className="w-20 h-1.5 bg-slate/10 mx-auto rounded-full" />
                                         </div>
                                     )}
                                 </div>
@@ -150,14 +177,14 @@ export default function ProductDetailPage() {
                             {product.variants.length > 1 && (
                                 <div className="mb-8">
                                     <p className="text-sm font-heading font-semibold text-navy mb-3">
-                                        Select Configuration:
+                                        Select Configuration ({product.variants.length} available):
                                     </p>
-                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                    <div className="max-h-64 overflow-y-auto pr-2 space-y-2 custom-scrollbar">
                                         {product.variants.map((v, i) => (
                                             <button
                                                 key={v.id}
                                                 onClick={() => setSelectedVariant(i)}
-                                                className={`text-left p-3 rounded-xl border-2 transition-all text-sm ${selectedVariant === i
+                                                className={`w-full text-left p-3 rounded-xl border-2 transition-all text-sm ${selectedVariant === i
                                                         ? "border-cyan bg-cyan/5 text-navy"
                                                         : "border-gray-100 bg-white text-slate hover:border-gray-200"
                                                     }`}
@@ -310,5 +337,21 @@ export default function ProductDetailPage() {
 
             <Footer />
         </main>
+    );
+}
+
+export default function ProductDetailPage() {
+    return (
+        <Suspense fallback={
+            <main>
+                <Navbar />
+                <div className="min-h-screen flex items-center justify-center bg-offwhite">
+                    <div className="animate-pulse text-slate">Loading product...</div>
+                </div>
+                <Footer />
+            </main>
+        }>
+            <ProductDetailContent />
+        </Suspense>
     );
 }

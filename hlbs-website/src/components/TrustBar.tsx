@@ -31,15 +31,12 @@ const allLogos = [...partners, ...clients];
 
 export default function TrustBar() {
     return (
-        <section className="bg-white py-10 border-b border-gray-100/50 overflow-hidden relative">
-            {/* Subtle gradient overlay */}
-            <div className="absolute inset-0 bg-gradient-to-r from-white via-transparent to-white z-10 pointer-events-none" />
-
-            <div className="container-max mb-6">
-                <p className="text-center text-xs uppercase tracking-[0.25em] text-prose-muted font-heading font-semibold flex items-center justify-center gap-3">
-                    <span className="w-8 h-px bg-slate/20" />
+        <section className="bg-white py-12 border-b border-gray-100/50 overflow-hidden relative">
+            <div className="container-max mb-8">
+                <p className="text-center text-sm uppercase tracking-[0.2em] text-navy font-heading font-bold flex items-center justify-center gap-3">
+                    <span className="w-10 h-[2px] bg-saffron/50 rounded-full" />
                     Trusted Technology Partners & Clients
-                    <span className="w-8 h-px bg-slate/20" />
+                    <span className="w-10 h-[2px] bg-saffron/50 rounded-full" />
                 </p>
             </div>
 
@@ -48,21 +45,18 @@ export default function TrustBar() {
                     {[...allLogos, ...allLogos, ...allLogos].map((item, i) => (
                         <div
                             key={`${item.name}-${i}`}
-                            className="flex-shrink-0 mx-4 lg:mx-8 flex items-center justify-center px-3 py-2 rounded-xl hover:bg-navy/[0.03] transition-all duration-300 group cursor-pointer"
+                            className="flex-shrink-0 mx-5 lg:mx-8 flex items-center justify-center px-4 py-3 rounded-xl bg-gray-50/80 border border-gray-100/60 hover:border-cyan/30 hover:shadow-md hover:bg-white transition-all duration-300 group cursor-pointer"
                         >
                             <Image
                                 src={item.logo}
                                 alt={item.name}
-                                width={80}
-                                height={50}
-                                className="object-contain opacity-80 group-hover:opacity-100 transition-all duration-300 h-10 w-auto"
+                                width={120}
+                                height={70}
+                                className="object-contain transition-transform duration-300 group-hover:scale-110 h-14 w-auto"
                             />
                         </div>
                     ))}
                 </div>
-                {/* Fade edges */}
-                <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-white via-white/80 to-transparent pointer-events-none z-20" />
-                <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-white via-white/80 to-transparent pointer-events-none z-20" />
             </div>
         </section>
     );

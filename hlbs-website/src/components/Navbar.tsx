@@ -113,13 +113,13 @@ export default function Navbar() {
                 <div className="container-max flex justify-between items-center">
                     <div className="flex items-center gap-6">
                         <a
-                            href="tel:18002701244"
+                            href="tel:18008898244"
                             className="flex items-center gap-2 hover:text-cyan transition-colors duration-300"
                         >
                             <div className="w-5 h-5 rounded-full bg-cyan/10 flex items-center justify-center">
                                 <Phone size={10} className="text-cyan" />
                             </div>
-                            Toll Free: 1800 270 1244
+                            Toll Free: 1800 889 8244
                         </a>
                         <a
                             href="mailto:sales@hlbstech.com"
@@ -153,14 +153,16 @@ export default function Navbar() {
                 <div className="container-max flex items-center justify-between px-4 sm:px-6 lg:px-8">
                     {/* Logo */}
                     <a href="/" className="flex items-center gap-3 group">
-                        <Image
-                            src="/images/logo/new-hlbs-logo.png"
-                            alt="HLBS Tech Logo"
-                            width={140}
-                            height={50}
-                            className="group-hover:scale-105 transition-transform duration-300"
-                            priority
-                        />
+                        <div className="bg-white/95 backdrop-blur-sm rounded-lg px-3 py-1.5 shadow-sm group-hover:shadow-md transition-all duration-300">
+                            <Image
+                                src="/images/logo/new-hlbs-logo.png"
+                                alt="HLBS Tech Logo"
+                                width={140}
+                                height={50}
+                                className="group-hover:scale-105 transition-transform duration-300"
+                                priority
+                            />
+                        </div>
                     </a>
 
                     {/* Desktop Navigation */}
@@ -325,8 +327,8 @@ export default function Navbar() {
                                     </div>
                                 ))}
                                 <div className="pt-4 px-4 space-y-3">
-                                    <a href="tel:18002701244" className="flex items-center gap-2 text-sm text-slate-light hover:text-cyan transition-colors">
-                                        <Phone size={14} className="text-cyan" /> 1800 270 1244
+                                    <a href="tel:18008898244" className="flex items-center gap-2 text-sm text-slate-light hover:text-cyan transition-colors">
+                                        <Phone size={14} className="text-cyan" /> 1800 889 8244
                                     </a>
                                     <a
                                         href="/contact"

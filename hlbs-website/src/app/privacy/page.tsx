@@ -62,7 +62,7 @@ export default function PrivacyPage() {
                         <p className="text-body mb-6">
                             You have the right to access, correct, or delete your personal data.
                             To exercise these rights, contact us at sales@hlbstech.com or call
-                            our toll-free number 1800 270 1244.
+                            our toll-free number 1800 889 8244.
                         </p>
 
                         <h2 className="heading-md text-navy mb-4">7. Contact Information</h2>
